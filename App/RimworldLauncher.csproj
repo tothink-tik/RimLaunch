@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RimLaunch</AssemblyName>
+    <ApplicationIcon>Assets\RimLaunch.ico</ApplicationIcon>
+    <RootNamespace>RimworldLauncher</RootNamespace>
+    <Version>0.7.1</Version>
+    <Product>RimLaunch · 边缘领航</Product>
+    <Description>RimWorld desktop launcher</Description>
+  </PropertyGroup>
+  <ItemGroup><Resource Include="Assets\Twilight.png" /><EmbeddedResource Include="en.tsv" LogicalName="RimLaunch.en.tsv" /><EmbeddedResource Include="ru.tsv" LogicalName="RimLaunch.ru.tsv" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\Core\RimworldLauncher.Core.csproj" /><PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" /></ItemGroup>
+</Project>

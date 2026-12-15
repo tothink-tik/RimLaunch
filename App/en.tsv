@@ -1,0 +1,829 @@
+RimLaunch · 边缘领航	RimLaunch · Frontier
+最小化	Minimize
+最大化	Maximize
+关闭	Close
+边缘领航	RimLaunch
+启航	Home
+模组	Mods
+存档	Saves
+工坊	Workshop
+报错	Issues
+备份	Backups
+设置	Settings
+刷新资料	Refresh
+启动配置	Profiles
+管理  →	Manage  →
+环世界	RimWorld
+等待连接游戏	No game selected
+选择游戏目录	Select a game folder
+选择游戏	Browse
+自动检测	Detect
+查找 Steam 安装	Find Steam installation
+快捷访问	Quick access
+管理模组	Manage mods
+存档匹配	Match saves
+备份与恢复	Backups & recovery
+创意工坊	Workshop
+问题与日志	Issues & logs
+选择游戏以启航	Select game
+支持 Steam / 本地安装	Steam / local installation
+欢迎回到边缘世界	Welcome to the rim
+当前启动配置	Current profile
+管理模组   →	Manage mods   →
+配置设置	Profile settings
+运行报告 →	Run history →
+已安装模组	Installed mods
+已启用模组	Enabled mods
+本地存档	Local saves
+启航检查	Preflight checks
+检查问题  →	Review issues  →
+最近存档	Latest save
+查看存档模组  →	View save mods  →
+尚无存档	No saves
+模组指挥台	Mod manager
+双击或拖动启停模组，右键可批量管理。	Double-click or drag to toggle. Right-click for more options.
+整合包	Mod packs
+AI 排序	AI sorting
+检查问题	Check issues
+游戏中的模组方案	Game presets
+游戏模组方案	Mod presets
+自动读取用户数据目录 ModLists 下的 rml 和 XML 文件	Read .rml and XML presets from ModLists
+载入	Load
+另存为游戏可读的 .rml 方案	Save as RimWorld preset (.rml)
+方案名称	Preset name
+输入新方案名称	Enter a new preset name
+保存	Save
+导入	Import
+筛选两栏的模组	Filter both lists
+☆ 收藏	☆ Favorite
+分组与备注	Group & notes
+模组分析	Details
+补齐前置	Add dependencies
+智能排序	Auto-sort
+可用模组	Available
+搜索可用模组	Search available mods
+搜索名称、作者或 ID…	Search name, author or ID…
+没有匹配的可用模组	No available mods match
+启用选中的可用模组（Enter）	Enable selection (Enter)
+停用选中的已启用模组（Delete）；Core 将保留	Disable selection (Delete). Core stays enabled.
+已启用 · 加载顺序	Enabled · load order
+搜索已启用模组	Search enabled mods
+搜索已启用模组…	Search enabled mods…
+没有匹配的已启用模组	No enabled mods match
+置顶	Top
+↑ 上移	↑ Up
+↓ 下移	↓ Down
+置底	Bottom
+上下拖动，调整模组列表与详情的高度	Drag vertically to resize the lists and details
+工坊详情与翻译	Workshop details & translation
+↻ 重新读取	↻ Reload
+选中模组后，在这里直接查看工坊详情。	Select a mod to see its Workshop page here.
+选择一个模组	Select a mod
+工坊详情会直接显示在这里；搜索仍在顶部的「工坊」页。	Workshop details appear here. Use the Workshop tab to search.
+右侧可滚动阅读并翻译介绍。	Scroll to read and translate the description.
+↶ 撤销	↶ Undo
+↷ 重做	↷ Redo
+全部还原	Reset all
+应用更改	Apply changes
+Steam 创意工坊与商店	Steam Workshop & store
+左侧浏览官方详情，右侧滚动阅读与翻译。	Browse on the left. Read and translate on the right.
+← 返回模组列表	← Mods
+重新加载页面	Reload page
+工坊首页	Workshop home
+搜索创意工坊	Search Workshop
+输入模组名称，按 Enter 搜索工坊	Enter a mod name and press Enter
+搜索工坊	Search
+Steam 中文	Steam 中文
+环世界商店	Store
+读取当前介绍 / 翻译	Read / translate
+正在准备创意工坊…	Loading Workshop…
+首次进入会加载 Steam 页面，之后切换功能页不会重新导航。	Steam loads on first visit and keeps your page when switching tabs.
+重试加载	Retry
+系统浏览器打开	Open in browser
+左右拖动，调整工坊详情与介绍宽度	Drag to resize the browser and description
+收起	Hide
+详情介绍与翻译	Description & translation
+打开工坊详情或商店商品页后，自动显示介绍。	Open a Workshop item or store page to see its description.
+等待加载 Steam 官方页面	Waiting for Steam
+Steam 下载完成后刷新模组 ↻	Refresh after download ↻
+检查模组声明，并查看最近一次游戏日志。	Check mod declarations and review the latest game log.
+安全排错	Safe testing
+AI 分析日志	AI log review
+↻ 刷新日志	↻ Reload log
+全部问题	All issues
+仅错误	Errors
+仅警告	Warnings
+深度检查	Deep scan
+游戏日志	Game log
+汉化候选	Chinese packs
+全库模拟	Full library
+假设全部启用，独立查看报告。不会改变方案。	Simulate all installed mods together without changing the enabled list.
+搜索报错内容	Search issues
+搜索模组、错误信息或来源	Search mods, errors or sources
+搜索模组、错误信息或来源…	Search mods, errors or sources…
+当前筛选下没有发现问题。	No matching issues.
+选中左侧问题，查看原因、路径和日志上下文。	Select an issue to see its cause, path and log context.
+定位到模组 →	Locate mod →
+游戏日志 · 原始内容	Game log · raw text
+游戏原始日志	Raw game log
+打开日志所在目录	Open log folder
+导出诊断文本	Export report
+存档与模组	Saves & mods
+选择一个故事，核对它的模组列表，再准备启航。	Select a save to compare its mod list with the pending order.
+故事尚未开始	No saves yet
+此目录中还没有存档。	No saves in this folder.
+选择左侧存档	Select a save
+读取存档头部记录的版本与模组，不修改存档。	Read the version and mod list from the header. The save stays untouched.
+载入会替换待应用列表；应用或启动时备份并写入。缺失模组仍需安装，版本差异不代表一定不兼容。	Loading replaces the pending list. Apply or launch to back up and write it. Install missing mods separately. A different version may still work.
+载入存档模组列表	Load save order
+工坊查找选中模组	Find in Workshop
+备份选中存档	Back up save
+定位文件	Show file
+打开存档目录 ↗	Open saves ↗
+查看当前数据目录的配置与存档备份。恢复之前，再留一份退路。	Review backups for this profile. Restoring also saves a copy of the current files.
+全部备份	All backups
+配置备份	Configurations
+存档备份	Saves
+↻ 刷新	↻ Refresh
+还没有备份，可先创建配置快照。	No backups yet. Create a snapshot first.
+恢复预览	Recovery preview
+选中备份，查看目标位置与模组差异。	Select a backup to review the target and differences.
+备份当前文件并恢复	Back up and restore
+快照名称，可留空	Snapshot name (optional)
+快照名称	Snapshot name
+创建配置快照	New snapshot
+标记为可用配置	Mark as working
+保存一份由你确认可正常游玩的配置	Save a configuration you have verified in game
+AI 模组助手	AI assistant
+连接自己的 AI，预览排序、增减或另存方案建议。	Review order, mod changes and presets from your AI.
+返回模组 →	Back to mods →
+共享预览	Preview sharing
+撤回额外共享	Revoke extras
+启用 MCP，并共享当前模组列表	Enable MCP and share the mod list
+共享模组声明和顺序。日志等额外内容需单独预览授权，AI 客户端可能将内容发给模型服务。	Shares metadata and order. Preview logs separately. Your AI client may send shared data to its model provider.
+默认关闭。开启后，将下面的配置添加到支持本地 stdio MCP 的 AI 客户端。	Off by default. Add the configuration below to an AI client that supports local stdio MCP.
+连接配置与使用步骤	Connection & instructions
+复制 MCP 配置	Copy MCP config
+复制使用提示词	Copy sorting prompt
+1. 启用共享，复制配置到 AI 客户端的 MCP 设置。\n2. 让 AI 读取并校验顺序，再提交建议。\n3. 在下方采用建议，回模组页应用更改。请保持启动器运行。	1. Enable sharing and copy the configuration into your AI client.\n2. Ask the AI to review, validate and propose an order.\n3. Review it here, then apply in Mods. Keep RimLaunch open.
+MCP 客户端配置	MCP client configuration
+使用同目录的 RimLaunch.Mcp.exe。连接配置格式以你的 AI 客户端为准；此版本提供本地 stdio，不提供远程 HTTP。	Keep RimLaunch.Mcp.exe in the same folder. Your client must support local stdio. Remote HTTP is unavailable.
+待处理建议 · 0	Pending proposals · 0
+AI 提交建议后，这里会显示调整理由、顺序变化和本地校验结果。	Your AI's suggestions, order changes and local checks will appear here.
+AI 排序建议预览	AI proposal preview
+同步并刷新建议	Sync proposals
+忽略	Dismiss
+撤销本次采用	Undo adoption
+采用到待应用列表	Use pending order
+连接玩家的 AI	Connect your AI
+通过 MCP 共享诊断摘录，预览 AI 排序和方案建议。	Share diagnostic excerpts and review AI proposals via MCP.
+配置 MCP →	Set up MCP →
+背景与外观	Appearance
+启动器与游戏主菜单分别设置。支持 PNG / JPG / BMP 静态图片。	Launcher and game menu backgrounds are independent. Supports PNG, JPG and BMP.
+启动器背景	Launcher background
+选择图片	Choose image
+恢复默认	Reset
+背景遮罩 · 65%	Dimming · 65%
+保存明暗	Save dimming
+当前使用默认深色科幻主题。	Using the default space theme.
+游戏主菜单背景	Game menu background
+选择图片后在此预览	Choose an image to preview
+应用游戏背景	Set background
+先选择游戏目录，再设置主菜单背景。	Select a game folder first.
+生成可停用的本地背景模组，加入当前加载列表。应用更改并重启游戏后生效；同一游戏安装共用图片。	Adds a local background mod. Apply changes and restart the game. All profiles using this installation share the image.
+每套配置记住游戏、数据目录、参数和模组顺序。通过左侧切换。	Profiles keep game folders, data, launch arguments and mod order. Switch on the left.
+当前配置名称	Profile name
+启动配置名称	Profile name
+保存当前配置	Save profile
+另存为独立配置	Save isolated copy
+另存为共享目录配置	Save shared copy
+移除此配置	Remove profile
+另存为使用下方已填写的设置和当前模组列表。独立配置创建新的存档目录；共享目录配置使用同一组存档。移除配置保留所有游戏数据。	New profiles use the current settings and mod order. An isolated copy has its own save folder. A shared copy uses the same saves. Removing a profile keeps your data.
+游戏与数据	Game & data
+游戏安装目录	Game folder
+浏览	Browse
+包含 RimWorldWin64.exe / RimWorld.exe 的文件夹。	Folder containing RimWorldWin64.exe or RimWorld.exe.
+用户数据目录	User data
+包含 Config、Saves 的目录；应用模组列表会使用此位置。	Folder containing Config and Saves. Your mod order is written here.
+创意工坊模组目录（可选）	Workshop mods (optional)
+创意工坊目录	Workshop folder
+留空时从 Steam 库自动推断 workshop/content/294100。	Leave blank to detect workshop/content/294100 in your Steam library.
+启动偏好	Launch preferences
+附加启动参数	Launch arguments
+例如 -popupwindow。自定义数据目录会自动传入游戏。	For example, -popupwindow. The data directory is added automatically.
+游戏启动后最小化领航	Minimize on launch
+启动前备份有变化的存档	Back up changed saves before launch
+每个存档保留自动备份份数	Auto backups per save
+自动备份保留数量	Number of automatic backups to keep
+仅清理超额的自动备份；手动、恢复前和可用配置备份会保留。	Only excess automatic copies are removed. Manual, pre-restore and working backups are kept.
+恢复默认数据路径	Use default data folder
+保存当前启动配置	Save active profile
+RimLaunch · 边缘领航   0.7.1	RimLaunch · Frontier   0.7.1
+独立制作的环世界启动器，布局灵感来自 PCL2。与 Ludeon Studios、PCL 无隶属关系。	Independent RimWorld launcher inspired by PCL2. Unaffiliated with Ludeon Studios or PCL.
+环世界官网 ↗	RimWorld site ↗
+打开配置备份 ↗	Config backups ↗
+启动器数据 ↗	Launcher data ↗
+关闭   ×	Close   ×
+预览详情	Details
+准备连接你的边缘世界。	Preparing your colony.
+官方	Official
+本地	Local
+未找到	Missing
+原文	Original
+译成中文	中文
+原文语言：自动只识别中文与英文，可手动调整	Automatic detection supports Chinese and English only
+介绍原文语言	Original language
+自动识别中英	Auto ZH/EN
+原文为英文	English
+原文为中文	Chinese
+取消	Cancel
+工坊详情 →	Workshop →
+复制	Copy
+完整模组或商店介绍	Full mod or store description
+选中模组后，这里显示完整文字介绍。	Select a mod to see the full description.
+点击翻译会将介绍文字发送至 MyMemory；可选中一段翻译，结果本地缓存。	Translation sends selected text or the description to MyMemory. Results are cached locally.
+请先连接游戏。	Connect to a game first.
+全库模拟 · 上次结果	Full library · last scan
+未改变加载列表。如有文件更新，请重新检查。	Your order is unchanged. Scan again after file updates.
+重新模拟	Scan again
+取消扫描	Cancel scan
+正在检查文件	Checking files
+加载顺序	Load order
+循环约束	Cycle
+错误	Error
+版本声明	Version declaration
+模拟结果仅用于排查，没有启用任何模组。文件重叠与未找到引用均需核实。	Simulation only. No mods were enabled. Confirm overlapping files and missing references in game.
+全库模拟完成。点击「全库模拟」可再次查看报告。	Simulation complete. Open Full library again to see the results.
+扫描已取消。	Scan canceled.
+报错摘录	Log excerpts
+冲突检查	Conflict report
+工坊编号	Workshop IDs
+存档模组	Save list
+所选方案	Selected preset
+未知	Unknown
+请先连接游戏并勾选「启用 MCP」。	Connect a game and enable MCP first.
+每项需单独确认，15 分钟后失效。更改模组列表、切换配置、刷新资料或关闭启动器会撤回额外共享。	Approve each item separately for 15 minutes. Editing the list, switching profiles, refreshing data or closing RimLaunch revokes these permissions.
+正在共享	Shared now
+仅模组清单与声明	Mod list and metadata only
+报错摘录    最近一次运行的错误与警告，最多 40 条。\n冲突检查    当前声明问题和已完成的文件检查线索。\n工坊编号    本地工坊模组的编号及详情链接。\n存档模组    存档页选中的存档头，仅含 Package ID。\n所选方案    模组页下拉框所选方案的 ID 顺序，用于与当前列表比较。\n\n关闭共享会阻止后续读取。已被 AI 客户端读取的内容无法撤回。	Log excerpts    Up to 40 recent warnings and errors.\nConflict report    Declared issues and available scan results.\nWorkshop IDs    Item IDs and links from local mods.\nSave list    Only the mod IDs from the selected save header.\nSelected preset    Compare its mod IDs to the pending list.\n\nRevoking permissions stops future reads. Data already read by your AI client cannot be recalled.
+额外共享已撤回。取消勾选 MCP 可停止所有共享。	Extra access revoked. Uncheck MCP to stop all sharing.
+请启用 MCP 后点击「共享预览 → 报错摘录」。	Enable MCP, then select Preview sharing → Log excerpts.
+请先连接游戏并启用 MCP。	Connect a game and enable MCP first.
+扫描未完成	Incomplete scan
+请在存档页选择一份可读存档。	Select a readable save in Saves.
+请在模组页选中一份方案。	Select a preset on the Mods page.
+没有可共享的	Nothing to share for 
+。请先确认已读取所需数据。	. Check the source data first.
+预览 ·	Preview ·
+已尝试隐藏路径、账号和敏感字段，仍请核对私人信息。日志可能对应另一套列表。	Check for personal data. The log may come from a previous run.
+尚未做深度检查，仅含声明问题。	No deep scan yet. Only declared issues are included.
+最多 500 条，文件风险需结合运行日志。	Up to 500 findings. Verify risks against your game log.
+返回选择	Back
+授权 15 分钟	Allow for 15 min
+列表已变化，请重新预览。	The list changed. Review it again.
+已共享 ·	Shared ·
+请把下方提示发给已接入此 MCP 的 AI。它只能读取你刚才预览的这份额外内容，已授权的其他项目仍按各自期限生效。	Send this prompt to the AI connected to your MCP server. Other approved items keep their own expiry times.
+复制分析提示词	Copy analysis prompt
+已复制，发送给连接了 rimlaunch MCP 的 AI 即可。	Prompt copied. Send it to the AI connected to rimlaunch MCP.
+背景设置读取失败	Could not read appearance settings
+背景图片暂时无法读取，已显示默认主题。	Could not read the background. The default is shown.
+启动器背景读取失败	Launcher background unavailable
+自定义背景已保存到启动器目录，移动原图不会影响使用。	The background is saved locally. You can move the original image.
+请选择不超过 32 MB 的图片。	Choose an image of up to 32 MB.
+支持 PNG、JPG 和 BMP 静态图片。	Supported formats are PNG, JPG and BMP.
+图片过大，请选择边长不超过 8192、总像素不超过 4000 万的图片。	Images must fit within 8192 px per side and 40 megapixels.
+选择背景图片	Choose a background
+背景图片|*.png;*.jpg;*.jpeg;*.bmp	Images|*.png;*.jpg;*.jpeg;*.bmp
+启动器背景已更新。	Launcher background updated.
+已恢复启动器默认背景。	Default launcher background restored.
+背景明暗已保存。	Background dimming saved.
+背景模组已加入当前加载列表；应用更改并重启游戏后生效。	Background mod added. Apply and restart the game.
+更换此游戏安装的主菜单背景；选择图片后点击应用。	Choose an image and apply it to change the main menu.
+图片已就绪，点击「应用游戏背景」生成背景模组并加入待应用列表。	Image ready. Set background to add a local mod to the pending order.
+请先连接游戏并选择背景图片。	Select a game and an image first.
+游戏背景模组已就绪。点击「应用更改」或启动游戏时生效；正在运行的游戏需要重启。	Background mod ready. Apply or launch, then restart the game if needed.
+游戏背景设置失败	Background setup failed
+请先退出游戏，再恢复主菜单背景。	Close the game before restoring the main menu.
+已从待应用列表移除背景模组，应用更改并重启游戏后恢复默认。背景文件保留。	Background mod removed from the pending list. Apply and restart. Files are retained.
+尚未读取日志。	Log not read yet.
+尚未发现游戏日志	No game log found
+读取游戏日志失败	Could not read the game log
+警告	Warning
+文件尚未深度检查	No file scan yet
+· 日志来自最近一次运行	· Latest game log
+点击「深度检查」扫描当前启用项	Select Deep scan to check enabled mods
+当前筛选下没有文件风险线索	No file risks match this filter
+深度检查后可查看待启用的汉化候选	Run a deep scan to find inactive translations
+没有符合条件的记录	No matching results
+启动器	Launcher
+文件：	File: 
+此条记录没有关联的模组 ID，可在详情中查看日志上下文。	No associated mod ID. Review the log context in Details.
+此模组未在当前目录中找到。	This mod was not found.
+尚未找到日志，请先运行一次游戏。	Run the game once to generate a log.
+导出诊断到本地文件	Export diagnostic report
+文本文件|*.txt	Text files|*.txt
+诊断已导出至本地：	Report saved to 
+工坊详情加载超时	Workshop timed out
+请检查网络并点击「重新读取」。右侧仍可查看本地介绍。	Check your network and reload. The local description remains available.
+模组工坊详情加载超时	Workshop details timed out
+Steam 页面未在 45 秒内加载完成。	Steam did not finish loading within 45 seconds.
+工坊详情直接显示在这里；搜索请使用「工坊」页。	Details appear here. Search in the Workshop tab.
+此模组没有工坊编号	No Workshop ID
+右侧显示本地介绍。需要查找相关内容时，请进入「工坊」页搜索。	Local description on the right. Use Workshop to search.
+本地介绍 ·	Local description ·
+正在加载工坊详情…	Loading Workshop details…
+页面将在当前区域显示，无需离开模组列表。	The page will appear here.
+当前显示本地介绍；工坊加载完成后自动更新。	Showing the local description until Steam finishes loading.
+此处仅浏览 Steam 页面。	Only Steam pages can open here.
+工坊介绍 ·	Workshop ·
+· 前 60,000 字	First 60,000 characters
+工坊文字未能读取，保留本地介绍。	Could not read the page. Keeping the local description.
+工坊详情加载失败	Could not load Workshop details
+· 可点击「重新读取」重试，右侧保留本地介绍。	Retry with Reload. Local description retained.
+模组工坊详情加载失败	Could not load this item
+工坊浏览器已停止	Workshop browser stopped
+点击「重新读取」恢复。	Select Reload to recover.
+内置详情浏览器需要重启。	The embedded browser needs a restart.
+暂时无法打开工坊详情	Workshop details unavailable
+可点击「重新读取」，右侧仍可查看本地介绍。	Select Reload to retry. Local description is still available.
+此配置的数据目录：	Profile data directory: 
+当前配置 ·	Profile ·
+启动前自动备份已关闭	Automatic backups off
+请填写启动配置名称。	Enter a profile name.
+自动备份保留数量需要是 1 到 20 的整数。	Keep between 1 and 20 automatic backups per save.
+游戏目录无效，需要 RimWorld 程序和 Data/Core。	Choose a game installation containing the executable and Data/Core.
+创意工坊目录不存在。	Workshop folder not found.
+启动时会备份并应用此配置的模组列表。	The launcher will back up and apply this profile on launch.
+已就绪。	Ready.
+创建配置前请先选择有效的游戏目录。	Select a game folder before creating a profile.
+请至少保留一套启动配置。	Keep at least one profile.
+移除启动配置	Remove profile
+已移除配置记录，所有游戏数据均已保留。	Profile removed. All game data retained.
+此配置的数据目录中还没有存档。	This profile has no saves yet.
+正在读取存档模组…	Reading save metadata…
+无法读取模组清单：	Cannot read mod list: 
+此存档的模组信息无法识别，未修改任何数据。	Unrecognized mod information. No data changed.
+先在差异列表选择一个模组。	Select a mod from the differences first.
+正在读取…	Loading…
+读取备份失败：	Could not read backups: 
+读取备份失败	Could not read backups
+模组列表一致。	Identical mod list.
+加载顺序有变化。	The load order changed.
+增加：	Added: 
+移除：	Removed: 
+备份中的加载顺序：	Load order in backup
+先应用模组更改，再为已写入游戏的配置创建快照。	Apply changes before taking a snapshot of your configuration.
+配置快照	Configuration snapshot
+已保存由你标记的可用配置。	Working configuration saved.
+配置快照已保存。	Configuration snapshot saved.
+请先选择一个存档。	Select a save first.
+正在备份选中存档…	Backing up the selected save…
+存档备份已创建：	Save backed up to 
+恢复备份	Restore backup
+正在保留当前文件并恢复备份…	Backing up and restoring…
+备份已恢复；恢复前的文件也已保存在备份中心。	Restored. The previous files are available in Backups.
+操作会颠倒已锁定模组的相对顺序，请先右键解锁。	This would reverse locked mods. Right-click to unlock them first.
+分组	Group
+无法读取模组标记	Cannot read local tags
+全部模组	All mods
+★ 我的收藏	★ Favorites
+已锁定	Locked
+未分组	Ungrouped
+本地模组	Local mods
+框架	Frameworks
+汉化	Chinese
+补丁	Patches
+种族	Races
+建筑	Buildings
+战斗	Combat
+美化	Visuals
+其他	Other
+组 ·	Group ·
+已重做	Redid
+已撤销	Undid
+一步，仅更新待应用列表。	 one edit in the pending list.
+请选中一个或多个模组。	Select one or more mods.
+先从可见列表选择模组。	Select a visible mod first.
+分组文件读取失败，为保护原文件已停止写入。	Could not read groups. Changes have been disabled to protect the file.
+分组名称   ·   留空取消分组	Group name    ·    Leave blank to ungroup
+选择已有分组	Choose an existing group
+个人备注 / 搜索别名	Note / search alias
+保存标记	Save tags
+停用	Disable
+启用	Enable
+所选 ·	selection ·
+取消收藏	Unfavorite
+加入收藏	Favorite
+锁定相对顺序	Lock relative order
+解除锁定	Unlock order
+依赖、冲突与汉化	Dependencies, conflicts & languages
+复制 Package ID	Copy package ID
+打开模组目录	Open mod folder
+查看工坊详情	Workshop details
+冻结工坊版本…	Freeze Workshop version…
+移出冻结副本…	Archive frozen copy…
+缺失	Missing
+可用	Available
+在报错页执行深度检查，可查看已启用模组的文件信息。	Run a deep scan in Issues for file information on enabled mods.
+前置包含间接依赖。可选加载关系不会自动启用，汉化覆盖率需实测。	Includes indirect dependencies. Optional rules do not enable mods. Verify translation coverage in game.
+查找缺失前置	Find dependency
+工坊找汉化	Find Chinese pack
+定位汉化	Locate translation
+检查文件	Check files
+启用并检查前置	Enable with dependencies
+启用与前置检查	Enable with dependencies
+停用影响	Affected mods
+补齐本地前置	Add local dependencies
+＋ 选中	+ Selected
+＋ 前置	+ Dependency
+－ 停用	− Disable
+－ 连带停用	− Also disable
+缺少文件	Missing files
+存在循环，检查作者声明与相对锁定	Cycle detected. Check declarations and locked order.
+位置变化	Position changes
+当前顺序已满足所检查的作者声明，无需调整。	Current order meets the declared rules. No changes needed.
+最终加载顺序    ·    先满足作者约束，同等条件沿用原顺序	Final load order    ·    Preserve the old order when rules permit.
+先于	before
+发现阻塞问题。排序无法补装文件或消除声明冲突。	Resolve the blockers first. Sorting cannot install files or remove conflicts.
+只更改待应用列表。请确认受影响的模组，旧存档可能依赖它们。	Pending list only. Check affected mods before loading older saves.
+工坊查找	Search Workshop
+查看报错	View issues
+确认连带停用	Disable all affected
+待应用列表已更新，可撤销。	Updated the pending list. You can undo this.
+仅加入所选，手动排查	Add selected only
+存在未解决的问题，请检查报错页。	Unresolved issues remain. Check Issues.
+额外共享已到期。	Extra sharing expired.
+请先连接有效的游戏并刷新模组。	Connect a game and refresh mods first.
+当前配置	Current profile
+暂停共享失败：	Failed to pause sharing: 
+已启用；等待连接有效的游戏。	Enabled. Waiting for a game installation.
+更改会自动同步。	Changes sync automatically.
+同步失败：	Sync failed: 
+MCP 访问已关闭；已连接的 AI 后续调用也会被拒绝。	MCP is off. Connected clients can no longer read data.
+MCP 配置已复制。在支持本地 stdio 的 AI 客户端中添加该服务，然后重新连接。	Copied. Add this server in a local stdio MCP client and reconnect.
+请使用 rimlaunch MCP 帮我检查当前环世界模组顺序。先读取状态并分页读取所有已启用模组，优先遵守作者声明的依赖和 loadBefore/loadAfter。保持已启用模组集合不变，区分确定规则与不确定经验。校验完整顺序后，提交一份带中文调整理由和风险说明的排序建议，供我在启动器里预览采用。遇到缺失依赖、冲突或循环约束时，请解释问题，不要声称排序能够解决一切。	Use rimlaunch MCP to review my current RimWorld load order. Read the state and all enabled mod pages. Prioritize dependencies and loadBefore/loadAfter. Keep every enabled ID. Separate declared rules from heuristics. Validate the complete order, then submit a proposal with English reasons and risks for review. Explain missing dependencies, conflicts and cycles separately.
+使用提示词已复制，可以发给已连接 MCP 的 AI。	Prompt copied. Send it to your connected AI.
+待处理建议	Pending proposals
+读取建议失败：	Cannot read proposals: 
+另存方案	New preset
+启停变更	Change enabled mods
+仅调整顺序	Order only
+另存为新 .rml	Save a new .rml
+变更启用集合可能影响已有存档，确认后才会加入待应用列表。	Changing enabled mods can affect saves. Review before adoption.
+只保存一份新方案，当前列表保持原样。	Save as a separate preset. Current list stays unchanged.
+违反已锁定的相对顺序，无法采用。	Proposal violates the relative order lock.
+· AI 提供的建议	· AI suggestion
+本地校验	Local validation
+✓ 声明规则校验通过 ·	✓ Passed declared checks ·
+项位置变化。仍需进游戏确认兼容性。	 positions changed. Verify compatibility in game.
+MCP 访问已关闭；启用后才能采用建议。	Enable MCP before adopting.
+建议加载顺序（原位置 → 新位置）	Proposed load order (old → new)
+请先启用 MCP 并选择建议。	Enable MCP and select a proposal.
+建议已过期或未通过校验，请让 AI 根据当前列表重新生成。	Proposal expired or invalid. Request a fresh one.
+MCP 访问已关闭。	MCP access is off.
+已保存新方案	New preset saved 
+，当前列表保持原样。	. The list is unchanged.
+建议会颠倒已锁定的相对顺序。	Locked relative order would be reversed.
+已采用到待应用列表。可撤销本次采用，或返回模组页点击「应用更改」。	Pending order updated. Undo here or apply in Mods.
+AI 顺序已加入待应用列表，游戏配置尚未写入。	AI proposal staged. Game files untouched.
+建议已忽略，处理记录保留在启动器目录。	Dismissed. The record is kept locally.
+采用后列表又有修改，请手动调整或让 AI 重新生成，避免覆盖后续操作。	The list changed after adoption. Review it before undoing.
+请先解锁相关模组。	Unlock the affected mods first.
+已撤销本次 AI 顺序，恢复采用前的待应用列表。	Restored the pending list prior to AI adoption.
+★ 已收藏	★ Saved
+未声明	Unspecified
+作者：	Author: 
+·   版本：	·   Versions: 
+依赖：	Dependencies: 
+·  作者：	·  Author: 
+加载在这些模组之前：	Load before: 
+加载在这些模组之后：	Load after: 
+声明冲突：	Declared conflicts: 
+先在左侧选择可用模组，支持 Ctrl / Shift 多选。	Select available mods on the left. Ctrl / Shift selects multiple.
+选择右侧要停用的模组；Core 必须保留。	Select enabled mods on the right. Core is required.
+先选中右侧已启用的模组。	Select an enabled mod first.
+没有找到方案 · 可导入 .rml / .xml	No presets · import .rml / .xml
+输入方案名称，新方案会保存在游戏的 ModLists 目录。	Enter a name. Presets are saved in the game ModLists folder.
+同名 .rml 方案已存在，备份原文件后更新它吗？	A preset with this name exists. Back it up and replace it?
+保存游戏方案	Save game preset
+已保存游戏可读的方案：	Saved a compatible preset at 
+请选择一份游戏方案，或点击导入。	Select a preset or import one.
+导入已有模组方案	Import preset
+环世界方案|*.rml;*.xml	RimWorld presets|*.rml;*.xml
+选中模组查看介绍、作者与依赖。	Select a mod for its description, author and dependencies.
+方案中的模组文件尚未找到。可在工坊中搜索并订阅。	This mod is missing. Search and subscribe in Workshop.
+整合包 ·	Mod pack ·
+分享清单含版本、名称、ID、加载顺序、工坊编号、分组与相对锁定。不会导出存档、个人备注、启动参数、路径或模组文件。	Includes version, names, IDs, order, Workshop IDs, groups and locks. Excludes saves, notes, arguments, paths and mod files.
+游戏版本	Game version
+导入并检查	Import & check
+导出整合包	Export pack
+整合包清单|*.rimpack.json	Mod pack|*.rimpack.json
+已导出整合包清单	Exported mod pack 
+文件缺失	Missing files
+来源不同	Different source
+请核对副本	Check the installed copy
+清单顺序	Pack order
+导入检查	Import review
+同时更新这些模组的本机分组和锁定标记（立即保存）	Save local group and lock settings immediately
+工坊查找所选	Search Workshop
+载入到待应用列表	Load as pending
+已载入整合包，未写入游戏。可用 Ctrl+Z 撤销列表变化。	Staged this pack. Undo with Ctrl+Z.
+冻结后需要重新扫描，请先应用或还原待处理的列表。	Apply or discard your changes before freezing a version.
+冻结工坊版本	Freeze Workshop version
+移出冻结副本	Archive frozen copy
+将把工坊的当前文件复制并校验到游戏 Mods 目录，启动器扫描时优先使用本地副本。Steam 仍会更新工坊原件。\n\n同一游戏安装下所有配置都会看到副本。存在同 ID 副本时，游戏实际选择需在日志中核实。冻结前请确认下载完成并预留足够空间。	Copy and verify Workshop files in the game Mods folder. RimLaunch prefers local copies. Steam can continue updating the original.\n\nAll profiles for this installation will see the copy. Check the game log to confirm which duplicate is used. Wait for downloads to finish and allow enough disk space.
+将本地副本移动到游戏的 .rimlaunch-frozen-history 目录，保留全部文件。若工坊原件已不存在，刷新后该模组会显示为缺失。	Move the copy into .rimlaunch-frozen-history, preserving all files. If the Workshop original is gone, the mod will be missing after refresh.
+复制为本地模组	Create local copy
+移出并保留副本	Archive copy
+正在处理本地副本…	Working on local copy…
+已完成并刷新。副本位置	Refreshed. Copy location 
+未取得本轮日志	No current log
+正在运行	Running
+本轮游戏日志   ·	Current log ·
+本次运行采样失败	Sampling failed 
+本轮已结束，可在安全排错中标记是否复现。	Test ended. Select the result in Safe testing.
+无法记录运行结果	Could not record result 
+新增	Added
+移除	Removed
+目录或 About 时间变化	Folder or About timestamp changed
+未发现	None found
+相对上次同名运行   峰值变化	Compared to the last run · Peak change 
+运行报告	Run history
+约每 4 秒采样。首个窗口出现时间不代表进入主菜单，错误数取日志末尾 2 MB 内最近 250 条记录。	Samples every 4s. The first window may appear before the main menu. Counts cover the latest 250 entries in the final 2 MB.
+最近日志	Latest log
+本次日志	Run log
+本次启动器会话中最近一次采样的日志。	Last sample in this launcher session.
+尚未采集到本轮日志。	No log sampled yet.
+继续排错	Continue testing
+查看运行报告	View run history
+请连接游戏并退出运行中的游戏。	Connect a game and close running instances.
+还没有此配置的历史报告。	No previous report for this profile.
+仅官方试跑    仅加载已启用的官方内容。\n\n二分排错    先确认整组问题可复现，再分半试跑。自动带上每组需要的前置。请在退出后标记是否复现，可随时停止。\n\n每轮使用独立存档目录，保留原配置与存档。试跑共用游戏和模组文件，无法隔离第三方模组自行写入的内容。不会加载原存档。	Official only    Load enabled official content.\n\nBisect    Reproduce with all candidates, then test halves and their prerequisites. Report the outcome after exit. Stop whenever needed.\n\nEach trial gets a separate data folder. Game and mod files are shared. Third-party writes outside this folder cannot be isolated. Original saves stay unloaded.
+可用配置备份	Working backups
+仅官方试跑	Official only
+排查新增与更新	Test recent changes
+开始二分排错	Start bisection
+本轮是否复现？	Did the issue recur?
+请按游戏中的实际表现选择。退出码和日志数量不能单独确定原因。	Use your in-game observations. Exit codes and log counts alone are insufficient.
+本轮日志	Trial log
+未复现	Not reproduced
+复现了	Reproduced
+排错结果	Test results
+本轮无法稳定缩小范围，可能是跨组交互或条件不同。	Inconclusive. The issue may involve interactions between groups or different conditions.
+候选组合已缩小，仍需检查其前置与官方内容。	Narrowed down the candidates. Check dependencies and official content too.
+结束排错	End testing
+复现	Reproduced
+个候选	candidates
+循环	Cycle
+试跑预览	Trial preview
+请先处理阻塞问题。	Resolve blocking issues first.
+[前置]	[Dependency]
+启动本轮	Launch trial
+试跑中	Testing
+独立试跑	Isolated trial
+试跑目录	Trial folder
+创意工坊暂时无法打开	Workshop unavailable
+请检查网络或 WebView2 运行时。	Check your network and WebView2 runtime.
+创意工坊初始化失败	Could not initialize Workshop
+正在启动内置浏览器。页面、Cookie 和缓存保存在启动器的本地数据目录。	Opening browser. Pages, cookies and cache are kept locally.
+已保留在 Steam 页面；外部链接可使用系统浏览器查看。	Staying on Steam. Open external links in your browser.
+正在加载当前详情，页面就绪后会自动读取介绍。也可点击「读取当前介绍 / 翻译」重试。	Loading details. The description will appear automatically.
+正在加载当前页面介绍…	Loading description…
+正在加载 ·	Loading ·
+Steam 页面加载失败	Could not load Steam
+创意工坊网络错误	Workshop network error
+内置浏览器已停止	Embedded browser stopped
+浏览器进程异常退出，可点击重试。	Browser closed unexpectedly. Retry to reopen it.
+创意工坊浏览器退出	Workshop browser stopped
+浏览器需要重新初始化。	Browser restart required.
+Steam 页面加载超时	Steam page timed out
+45 秒内未完成加载。Steam 或其图片、脚本服务器可能暂时不可达。\n可以重试，或使用系统浏览器；其他功能不受影响。	Could not load in 45 seconds. Steam or its asset servers may be unavailable.\nRetry or use the system browser. Other features remain available.
+创意工坊加载超时	Workshop timed out
+当前详情未能加载	Details unavailable
+请输入要查找的模组名称或关键词。	Enter a mod name or search term.
+从搜索结果打开模组，右侧会自动显示其介绍。	Open a result to see its description here.
+正在搜索创意工坊 ·	Searching Workshop ·
+先打开工坊模组详情或 Steam 商店商品页。	Open a Workshop item or a Steam store page first.
+这里只读取公开的模组介绍或「关于此游戏」。浏览到详情页后再点击读取。	Only public descriptions or About This Game can be read. Open the item first.
+正在读取页面介绍…	Reading description…
+· 仅显示前 60,000 字	Showing the first 60,000 characters
+介绍已读取；可选择中文或 English 翻译，不影响 Steam 页面。	Description ready. Translate to Chinese or English independently of the Steam page.
+介绍暂时无法读取	Description unavailable
+当前页面不是模组或商品详情页。	Open a mod or store item to read its description.
+页面没有可读取的介绍，稍候可重新读取。	No readable description yet. Try again later.
+页面已切换，请重新读取当前介绍。	Page changed. Read the new description again.
+01  选择 RimWorld 游戏程序\n02  检查模组与加载顺序\n03  启动游戏，书写故事	01  Select RimWorld\n02  Check mods and load order\n03  Launch the game
+正在读取游戏、模组和存档…	Reading game, mods and saves…
+此模组目前未在已扫描目录中找到。已保留它在游戏配置中的位置；取消勾选才会移除。	Missing from scanned folders. The original position is retained.
+尚未连接游戏 · 请选择程序，或自动查找 Steam 安装。	No game connected. Browse or detect a Steam installation.
+已连接  /	Connected  /
+添加游戏目录，开始你的故事。	Choose a game installation.
+游戏运行中	Game running
+启动环世界	Launch RimWorld
+本地启动 ·	Local ·
+· 有未应用的更改	· Unapplied changes
+· 加载列表未修改	· Order unchanged
+!  启动时将备份并应用模组更改	!  Changes will be backed up and applied at launch
+✓  启动配置已就绪	✓  Ready to launch
+当前模组更改还未应用。继续将放弃这些更改。	Your mod changes have not been applied. Continue and discard them?
+保留当前更改？	Discard pending changes?
+正在查找 Steam 库…	Looking for Steam libraries…
+未检测到 Steam 版环世界，请使用「选择游戏」手动定位程序。	No Steam installation found. Select the game manually.
+选择环世界游戏程序	Select RimWorld
+RimWorld 游戏程序|RimWorldWin64.exe;RimWorldWin.exe;RimWorld.exe	RimWorld executable|RimWorldWin64.exe;RimWorld.exe;RimWorldWin.exe
+此目录不是有效的环世界安装。需要游戏程序与 Data/Core 目录。	Invalid installation. Select a folder with RimWorld and Data/Core.
+选择游戏安装目录	Select game folder
+选择包含 Config、Saves 的用户数据目录	Select data folder containing Config and Saves
+选择创意工坊 294100 目录	Select Workshop folder 294100
+启动配置已保存。	Profile saved.
+模组列表将在应用或启动时写入游戏。	The order will be written on Apply or Launch.
+需要填写完整的本地路径。	 must be a full local path.
+已填入默认用户数据目录，点击「保存设置」生效。	Default path filled in. Save the profile to apply.
+未启用的依赖：	Disabled dependencies:
+未找到文件的模组（会保留）：	Missing files (kept):
+仍要备份并应用此列表吗？	Back up and apply this list anyway?
+检查模组列表	Review mod list
+模组列表已应用。	Mod list applied.
+模组列表已应用 · 原配置备份为	Mod list applied · backup 
+默认配置	Default
+已启动环世界 ·	Started RimWorld ·
+环世界已经在运行，请先退出游戏。	Quit RimWorld before launching again.
+启动前检查发现缺失文件、依赖或冲突，请先处理报错中的模组问题。	Resolve missing files, dependencies and conflicts in Issues first.
+游戏配置已被其他程序修改。请刷新资料后重新确认模组列表。	Another application changed your configuration. Refresh and review the list.
+正在备份有变化的存档，完成后启动…	Backing up modified saves before launch…
+备份期间模组配置被其他程序修改，请刷新并重试。	Configuration changed during backup. Refresh and retry.
+游戏已退出。欢迎回来。	Game closed. Welcome back.
+目录尚不存在：	Folder unavailable: 
+。首次运行游戏后会生成数据目录。	. Launch the game once to create the folder.
+存档文件已移动，请刷新资料。	Save moved. Refresh first.
+操作未完成	Operation incomplete
+正在完成读写操作，请稍候再关闭。	Please wait for the current operation to finish.
+原文 · 点击翻译将介绍发至 MyMemory；可选中一段翻译。结果本地缓存。	Translating sends text to MyMemory. Select a passage to translate only that text. Results are cached.
+选择模组查看完整介绍。	Select a mod to view the description.
+完整介绍	Full description
+选中文字	Selection
+已取消翻译，当前文字已保留。	Translation canceled. Current text retained.
+翻译未完成：	Translation incomplete: 
+已显示完整原文；再次翻译会优先读取缓存。	Showing the original. Next translation uses the local cache first.
+文字已复制。	Copied.
+剪贴板正忙，请稍后重试。	Clipboard busy. Please try again.
+已连接环世界	RimWorld connected
+个模组在加载列表中	mods in the load order
+个已保存模组	mods saved
+启动前自动备份 / 每档	Auto backups per save:
+份游戏方案	presets
+已发现	Found
+个已启用模组	enabled mods
+个已启用	enabled
+份备份	backups
+份	 
+个模组的本地标记。	mod tags.
+共	Total
+个模组	mods
+个存档	saves
+资料已更新	Synced
+个错误	errors
+个警告	warnings
+已检查	Scanned
+条线索	findings
+项，发现	items,
+条线索。静态检查无法证明运行兼容性。	findings. Test in game to confirm compatibility.
+项，按声明试排。发现	mods sorted by declarations.
+假设同时启用	Simulating
+个阻塞项，	blockers,
+条文件及汉化线索。	file and translation findings.
+个阻塞问题，需先处理	blockers. Resolve first.
+安装	installed
+用户标记可用	Known good
+手动存档	Manual save
+启动前存档	Pre-launch save
+恢复前配置	Pre-restore config
+恢复前存档	Pre-restore save
+旧配置备份	Legacy config
+游戏方案 .rml	RimWorld .rml
+领航旧方案	Legacy preset
+游戏配置	Game config
+存档版本	Save version
+，当前游戏	, current game
+（请检查兼容性）	 (check compatibility)
+版本信息不足，未比较版本	Insufficient version data to compare
+模组列表及顺序一致	Mod list and order match
+顺序不同	Different order
+未启用	Disabled
+多出	Extra
+大小：	Size:
+恢复到：	Restore to:
+相对当前已写入配置：增加	Difference from saved config. Added
+套配置共用此数据目录；应用时会切换同一份游戏模组列表。	profiles share this data folder and game configuration.
+同名程序集	Duplicate assembly
+定义重叠	Overlapping definitions
+依赖缺失	Missing dependency
+声明冲突	Declared conflict
+重复模组	Duplicate mod
+信息	Info
+元数据	Metadata
+核心内容	Core
+扫描	Scan
+引用待核对	Check reference
+作者声明与此模组不兼容：	Declared incompatible with 
+该模组应在	This mod should load relative to 
+之后加载。	 (after).
+之前加载。	 (before).
+依赖应先于此模组加载：	Load this dependency first: 
+需要先启用依赖：	Enable this dependency first: 
+此模组在加载列表中，但本地与工坊目录均未找到。请重新下载，或从已启用列表移除。	Not found locally or in Workshop. Reinstall or disable.
+个同类型同名定义，例如	overlapping definitions, for example
+可能是有意覆盖，也可能是原版与续版共存，请核对作者说明。	May indicate an intentional override or duplicate editions. Check author notes.
+检测到同一程序集名，可能包含共用库。核对版本和日志后再选择副本。	Duplicate assembly name. Check for shared libraries and review the logs before choosing a copy.
+模组声明支持	Declared versions
+。这不等于已确认不兼容，请查看作者说明或游戏日志。	. Verify compatibility with author notes or logs.
+根据名称及依赖、加载声明匹配，未验证覆盖率。可用汉化：	Inferred from names and dependencies. Verify coverage. Chinese packs:
+引用了	references
+，扫描的程序集里未找到。可能是可选联动、动态加载或旧补丁，请结合日志判断。	, absent from this scan. Check optional integrations, dynamic loading and old patches.
+相同 Package ID 有多个副本；当前使用：	Multiple copies share this ID. RimLaunch selected 
+当前没有可用的共享列表，请打开启动器并完成刷新。	Open RimLaunch and refresh the list.
+模组列表已变化，请重新读取状态后生成建议。	Mod list changed. Generate a new proposal.
+当前游戏	Current game
+背景遮罩	Dimming
+已更新	Updated
+已选	Selected
+项 · 自定义分组可在两栏一起筛选。备注支持搜索，仅保存在本机。	mods. Groups filter both lists. Notes are searchable and stay on this device.
+分类推测	Suggested category
+全部前置	All dependencies
+停用后受影响的已启用模组	Affected enabled mods
+应排在以下模组之前	Load before
+应排在以下模组之后	Load after
+作者声明冲突	Declared conflicts
+根据名称和依赖推断	Inferred from names and dependencies
+个程序集	assemblies
+个定义	definitions
+发现中文文件	Chinese files detected
+未发现中文文件	No Chinese files detected
+元数据与代码最近变动	Metadata or code modified
+个模组，应用后生效。	mods. Apply changes to save.
+已启用	Enabled
+已停用	Disabled
+移位	Moved
+最终	Total
+无	None
+项	items
+个前置	dependencies
+补入	Added
+每轮另建独立数据目录。	Each test uses an isolated data folder.
+个第三方条目	third-party items
+未点击「启动本轮」前不会启动游戏。	Only Launch trial starts the game.
+已共享	Shared
+条，将共享以下内容 15 分钟。AI 客户端可能将内容发送到模型服务。	items shared for 15 minutes. Your AI client may send this to a model provider.
+版本声明提示	Version warnings
+项，请在报错页核对。	items. Review in Issues.
+采用 · 启用	Use · enable
+清单版本	Pack version
+只载入待应用列表，保留缺失项。需要下载的内容请自行核对并订阅。	Stages the list, retaining missing items. Review and subscribe manually.
+首个窗口约	Window appeared after ~
+退出码	Exit code
+最近运行	Last run
+峰值	Peak
+秒	s
+移除「	Remove “
+」？仅移除启动器中的配置记录，游戏目录、存档和备份全部保留。	”? Only the profile record will be removed. Game, saves and backups are kept.
+将恢复「	Restore “
+」到：	” to
+现有目标文件会先备份，游戏必须已退出。继续？	The current files will be backed up first. Close the game. Continue?
+游戏已退出，退出码	Game closed. Exit code 
+。可查看游戏数据目录中的 Player.log。	. See Player.log in the data directory.
+已切换到	Switched to 
+正在翻译	Translating 
+段 · 可取消	segments · Cancel anytime
+段	segments
+仅完成	Completed
+中文	Chinese
+模拟	Simulation
+已载入	Loaded
+个条目；应用或启动时备份并写入游戏配置。	items. Apply or launch to back up and save.
+已创建	Created
+」：独立存档目录已准备好，原存档保留在原处。	”. Isolated data ready. Original saves retained.
+」：使用共享数据目录，启动时切换模组列表。	”. Shared data. The list switches on launch.
+个	mods
+原位置 → 新位置	old → new
+「	“
+」	”
+至	until
+正在载入	Loading
+版本：	Version: 
+已连接	Connected
+本地介绍	Local description
+需启用	Requires
+待应用列表	Pending list
+试跑	Trial
+工坊详情	Workshop details
+你正在使用	Using
+启用所选	Enable selection
+停用所选	Disable selection
+筛选	Filter
+游戏方案	Game preset
+预览	Preview
+已共享「	Shared “
+会话	Session
+未识别	Unknown
+文件丢失	Missing file
+界面语言	Interface language

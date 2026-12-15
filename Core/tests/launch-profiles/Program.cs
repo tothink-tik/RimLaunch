@@ -1,0 +1,104 @@
+using System.Text.Json;
+using System.Xml.Linq;
+using RimworldLauncher.Core;
+
+var fixture = Path.Combine(AppContext.BaseDirectory, "test-fixtures", Guid.NewGuid().ToString("N"));
+var data = Path.Combine(fixture, "原始数据");
+var storage = Path.Combine(fixture, "launcher-data");
+var game = Path.Combine(fixture, "Game");
+var config = Path.Combine(data, "Config", "ModsConfig.xml");
+Directory.CreateDirectory(Path.GetDirectoryName(config)!);
+var original = "<?xml version=\"1.0\"?><ModsConfigData><!--preserve--><version>1.7.123</version><activeMods><li>ludeon.rimworld</li><li>test.alpha</li></activeMods><knownExpansions><li>royalty</li></knownExpansions><custom>keep me</custom></ModsConfigData>";
+File.WriteAllText(config, original);
+Directory.CreateDirectory(Path.Combine(data, "Saves"));
+File.WriteAllText(Path.Combine(data, "Saves", "colony.rws"), "must stay here");
+var service = new LauncherService(storage, () => false);
+var settings = new LauncherSettings { GamePath = game, DataPath = data, WorkshopPath = "", LaunchArguments = "-logfile custom.log", MinimizeOnLaunch = false };
+var count = 0;
+var migrated = service.LoadLaunchProfiles(settings);
+Check(migrated.Profiles.Count == 1 && migrated.SelectedId == migrated.Profiles[0].Id, "read-only migration selects one default profile");
+Check(!Directory.Exists(storage), "migration never creates storage or catalog");
+var profile = migrated.Profiles[0];
+Check(profile.PackageIds.SequenceEqual(["ludeon.rimworld", "test.alpha"]), "migration preserves active order");
+Check(profile.GamePath == game && profile.DataPath == data && !profile.MinimizeOnLaunch && profile.LaunchArguments == settings.LaunchArguments, "migration preserves launch settings");
+profile.Name = "中世纪";
+profile.PackageIds.Add("TEST.ALPHA");
+service.SaveLaunchProfiles([profile], profile.Id);
+var catalogPath = Path.Combine(storage, "launch-profiles.json");
+var loaded = service.LoadLaunchProfiles(new());
+Check(loaded.Profiles[0].Name == "中世纪" && loaded.Profiles[0].PackageIds.Count == 2, "catalog round-trip normalizes duplicate package IDs");
+Check(profile.PackageIds.Count == 3, "save does not mutate caller-owned profile");
+Check(File.ReadAllText(config) == original, "saving catalog never applies game config");
+var savedCatalog = File.ReadAllText(catalogPath);
+Throws(() => service.SaveLaunchProfiles([profile, profile], profile.Id), "duplicate profile IDs rejected");
+Check(File.ReadAllText(catalogPath) == savedCatalog, "invalid catalog write preserves previous file");
+Throws(() => service.SaveLaunchProfiles([profile], Guid.NewGuid().ToString("N")), "missing selected profile rejected");
+Throws(() => service.GetIsolatedProfileDataPath("../escape"), "path-like profile ID rejected");
+var dashed = Guid.NewGuid().ToString("D");
+Check(Path.GetFileName(service.GetIsolatedProfileDataPath(dashed)) == Guid.Parse(dashed).ToString("N"), "GUID IDs canonicalize to one folder");
+profile.BackupRetention = 0;
+Throws(() => service.SaveLaunchProfiles([profile], profile.Id), "invalid backup retention rejected");
+profile.BackupRetention = 3;
+profile.LaunchArguments = "-savedatafolder=elsewhere";
+Throws(() => service.SaveLaunchProfiles([profile], profile.Id), "duplicate data-folder launch switch rejected");
+profile.LaunchArguments = settings.LaunchArguments;
+profile.DataPath = "relative/path";
+Throws(() => service.SaveLaunchProfiles([profile], profile.Id), "relative data folder rejected");
+profile.DataPath = data;
+profile.PackageIds = ["test.alpha"];
+Throws(() => service.SaveLaunchProfiles([profile], profile.Id), "profile cannot omit Core");
+profile.PackageIds = ["ludeon.rimworld", "test.alpha"];
+profile.PackageIds.Add("xavier0501.small hot spring_zh");
+service.SaveLaunchProfiles([profile], profile.Id);
+Check(service.LoadLaunchProfiles(settings).Profiles[0].PackageIds.SequenceEqual(["ludeon.rimworld", "test.alpha", "xavier0501.small hot spring_zh"]), "historical package IDs with internal spaces retain order and spelling");
+profile.PackageIds.Add("test/invalid");
+Throws(() => service.SaveLaunchProfiles([profile], profile.Id), "package IDs with path separators rejected");
+profile.PackageIds = ["ludeon.rimworld", "test.alpha"];
+var shared = new LaunchProfile { Name = "共享同一数据", DataPath = data, PackageIds = ["ludeon.rimworld"] };
+service.SaveLaunchProfiles([profile, shared], shared.Id);
+Check(service.LoadLaunchProfiles(settings).SelectedId == shared.Id, "explicit profiles can share one existing data folder");
+File.WriteAllText(catalogPath, "{broken");
+Throws(() => service.LoadLaunchProfiles(settings), "corrupt JSON does not reset to default");
+Check(File.ReadAllText(catalogPath) == "{broken", "corrupt catalog is retained for recovery");
+File.WriteAllText(catalogPath, JsonSerializer.Serialize(new { Profiles = new[] { new { Name = "missing id", DataPath = data, PackageIds = new[] { "ludeon.rimworld" } } }, SelectedId = profile.Id }));
+Throws(() => service.LoadLaunchProfiles(settings), "missing persisted identity rejected");
+service.SaveLaunchProfiles([profile], profile.Id);
+var isolated = service.GetIsolatedProfileDataPath(Guid.NewGuid().ToString("N"));
+service.InitializeProfileData(data, isolated, ["ludeon.rimworld", "test.beta"], "1.7.456 rev7");
+var isolatedConfig = Path.Combine(isolated, "Config", "ModsConfig.xml");
+Check(service.ReadActiveMods(isolated).SequenceEqual(["ludeon.rimworld", "test.beta"]), "isolated config uses requested order");
+var isolatedXml = XDocument.Load(isolatedConfig);
+Check(isolatedXml.Root!.Element("custom")?.Value == "keep me" && isolatedXml.Root.Element("knownExpansions")?.Element("li")?.Value == "royalty", "isolated config preserves other source fields");
+Check(isolatedXml.DescendantNodes().OfType<XComment>().Any(c => c.Value == "preserve"), "isolated config preserves source comments");
+Check(!Directory.Exists(Path.Combine(isolated, "Saves")) && File.ReadAllText(config) == original, "isolation copies no saves and leaves source unchanged");
+var isolatedBefore = File.ReadAllText(isolatedConfig);
+Throws(() => service.InitializeProfileData(data, isolated, ["ludeon.rimworld"], "1.7"), "existing isolated folder cannot be overwritten");
+Check(File.ReadAllText(isolatedConfig) == isolatedBefore, "rejected reinitialization preserves target");
+var outside = Path.Combine(fixture, Guid.NewGuid().ToString("N"));
+Throws(() => service.InitializeProfileData(data, outside, ["ludeon.rimworld"], "1.7"), "isolation target outside managed instances rejected");
+Check(!Directory.Exists(outside), "invalid isolation path creates nothing");
+var emptySource = Path.Combine(fixture, "new source");
+var fresh = service.GetIsolatedProfileDataPath(Guid.NewGuid().ToString("N"));
+service.InitializeProfileData(emptySource, fresh, ["ludeon.rimworld"], "1.7.456 rev7");
+Check(XDocument.Load(Path.Combine(fresh, "Config", "ModsConfig.xml")).Root!.Element("version")?.Value == "1.7.456", "new instance initializes version without touching absent source");
+Check(!Directory.Exists(emptySource), "missing source remains absent");
+var running = new LauncherService(storage, () => true);
+var blockedTarget = running.GetIsolatedProfileDataPath(Guid.NewGuid().ToString("N"));
+Throws(() => running.InitializeProfileData(data, blockedTarget, ["ludeon.rimworld"], "1.7"), "running game blocks instance initialization");
+Check(!Directory.Exists(blockedTarget), "running-game rejection has no destination side effects");
+var brokenData = Path.Combine(fixture, "broken");
+Directory.CreateDirectory(Path.Combine(brokenData, "Config"));
+File.WriteAllText(Path.Combine(brokenData, "Config", "ModsConfig.xml"), "<!DOCTYPE ModsConfigData [<!ENTITY x 'unsafe'>]><ModsConfigData><custom>&x;</custom></ModsConfigData>");
+var brokenTarget = service.GetIsolatedProfileDataPath(Guid.NewGuid().ToString("N"));
+Throws(() => service.InitializeProfileData(brokenData, brokenTarget, ["ludeon.rimworld"], "1.7"), "DTD source is rejected");
+Check(!Directory.Exists(brokenTarget), "invalid source creates no instance");
+Console.WriteLine($"Launch profile checks passed: {count}. Fixtures: {fixture}");
+
+void Check(bool condition, string message) { if (!condition) throw new Exception("FAIL: " + message); count++; Console.WriteLine("PASS: " + message); }
+void Throws(Action action, string message)
+{
+    try { action(); }
+    catch (Exception e) when (e is InvalidDataException or InvalidOperationException or ArgumentException or IOException or System.Xml.XmlException)
+    { Check(true, message); return; }
+    throw new Exception("FAIL: " + message);
+}

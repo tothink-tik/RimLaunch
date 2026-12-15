@@ -1,0 +1,122 @@
+<UserControl x:Class="RimworldLauncher.Controls.FrontierArt"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False" Focusable="False">
+    <Grid ClipToBounds="True" Background="#102D43">
+        <Viewbox Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Canvas Width="1000" Height="340">
+                <Canvas.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0.8,1">
+                        <GradientStop Color="#112B41" Offset="0"/>
+                        <GradientStop Color="#1D4258" Offset="0.58"/>
+                        <GradientStop Color="#3E6C79" Offset="1"/>
+                    </LinearGradientBrush>
+                </Canvas.Background>
+
+                <!-- A quiet, cold sky; the left half remains a text-safe area. -->
+                <Ellipse Canvas.Left="430" Canvas.Top="-185" Width="680" Height="500" Opacity="0.23">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#92CCDC" Offset="0"/>
+                            <GradientStop Color="#008BC2DC" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Path Data="M 270,45 C 535,5 740,8 1040,100" Stroke="#547D90" StrokeThickness="1" Opacity="0.17"/>
+                <Path Data="M 430,-30 C 615,27 811,50 1008,158" Stroke="#7296A6" StrokeThickness="1" Opacity="0.13"/>
+                <Canvas Opacity="0.6">
+                    <Ellipse Canvas.Left="90" Canvas.Top="42" Width="2" Height="2" Fill="#9DB6CA"/>
+                    <Ellipse Canvas.Left="238" Canvas.Top="24" Width="2" Height="2" Fill="#AFC8D8"/>
+                    <Ellipse Canvas.Left="331" Canvas.Top="70" Width="1.5" Height="1.5" Fill="#E4F3F7"/>
+                    <Ellipse Canvas.Left="414" Canvas.Top="33" Width="2" Height="2" Fill="#9DB6CA"/>
+                    <Ellipse Canvas.Left="493" Canvas.Top="105" Width="2" Height="2" Fill="#9DB6CA"/>
+                    <Ellipse Canvas.Left="538" Canvas.Top="46" Width="2" Height="2" Fill="#D9F3FF"/>
+                    <Ellipse Canvas.Left="595" Canvas.Top="141" Width="2" Height="2" Fill="#D9F3FF"/>
+                    <Ellipse Canvas.Left="621" Canvas.Top="71" Width="1.5" Height="1.5" Fill="#D9F3FF"/>
+                    <Ellipse Canvas.Left="672" Canvas.Top="17" Width="2" Height="2" Fill="#AFC8D8"/>
+                    <Ellipse Canvas.Left="697" Canvas.Top="139" Width="2" Height="2" Fill="#D9F3FF"/>
+                    <Ellipse Canvas.Left="929" Canvas.Top="33" Width="2" Height="2" Fill="#D9F3FF"/>
+                    <Ellipse Canvas.Left="957" Canvas.Top="84" Width="2" Height="2" Fill="#D9F3FF"/>
+                    <Ellipse Canvas.Left="925" Canvas.Top="166" Width="2" Height="2" Fill="#AFC8D8"/>
+                    <Ellipse Canvas.Left="977" Canvas.Top="186" Width="1.5" Height="1.5" Fill="#D9F3FF"/>
+                    <Ellipse Canvas.Left="546" Canvas.Top="176" Width="1.5" Height="1.5" Fill="#D9F3FF"/>
+                </Canvas>
+                <Path Data="M 650,43 L 650,49 M 647,46 L 653,46" Stroke="#C5E2EB" StrokeThickness="1" Opacity="0.7"/>
+                <Path Data="M 953,134 L 953,142 M 949,138 L 957,138" Stroke="#C5E2EB" StrokeThickness="1" Opacity="0.65"/>
+
+                <!-- Hand-drawn icy world, with an atmospheric rim and polar landforms. -->
+                <Ellipse Canvas.Left="704" Canvas.Top="-7" Width="214" Height="214" Stroke="#83B1BE" StrokeThickness="1" Opacity="0.2"/>
+                <Ellipse Canvas.Left="712" Canvas.Top="1" Width="198" Height="198">
+                    <Ellipse.Fill>
+                        <LinearGradientBrush StartPoint="0.1,0" EndPoint="0.85,1">
+                            <GradientStop Color="#B8D7D8" Offset="0"/>
+                            <GradientStop Color="#7AAAB6" Offset="0.44"/>
+                            <GradientStop Color="#427185" Offset="0.78"/>
+                            <GradientStop Color="#2B4E65" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Canvas>
+                    <Canvas.Clip>
+                        <EllipseGeometry Center="811,100" RadiusX="98.5" RadiusY="98.5"/>
+                    </Canvas.Clip>
+                    <Path Data="M 711,40 L 742,33 759,16 783,20 795,35 824,34 831,44 814,55 808,73 781,84 774,105 757,101 752,81 729,74 Z" Fill="#C4DDDC" Opacity="0.48"/>
+                    <Path Data="M 804,4 L 824,24 844,28 855,47 877,53 887,35 878,12 Z" Fill="#D6E7E3" Opacity="0.4"/>
+                    <Path Data="M 813,81 L 834,69 859,81 873,93 897,91 911,111 893,124 867,120 857,135 833,123 822,106 Z" Fill="#B5CFCD" Opacity="0.26"/>
+                    <Path Data="M 747,130 L 762,119 782,130 793,151 811,161 818,185 787,199 761,176 Z" Fill="#A0C1C2" Opacity="0.29"/>
+                    <Path Data="M 705,62 C 747,41 775,55 794,47 C 827,32 865,61 915,51" Stroke="#D4E5E1" StrokeThickness="6" Opacity="0.2"/>
+                    <Path Data="M 707,97 C 754,86 776,100 814,97 C 851,94 881,115 916,107" Stroke="#E1EAE4" StrokeThickness="3" Opacity="0.14"/>
+                    <Ellipse Canvas.Left="730" Canvas.Top="-4" Width="211" Height="232">
+                        <Ellipse.Fill>
+                            <LinearGradientBrush StartPoint="0,0.15" EndPoint="0.9,0.8">
+                                <GradientStop Color="#00132E43" Offset="0.25"/>
+                                <GradientStop Color="#99132E43" Offset="0.88"/>
+                            </LinearGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Canvas>
+                <Path Data="M 728,49 A 98,98 0 0 1 848,9" Stroke="#D7EBE8" StrokeThickness="1.5" Opacity="0.55"/>
+
+                <!-- Four ridgelines produce depth without a photographic backdrop. -->
+                <Path Data="M 0,225 L 70,215 116,223 174,201 227,210 278,188 335,211 389,190 441,202 482,182 524,196 566,157 595,179 633,169 666,193 703,185 745,204 794,182 844,201 882,180 931,203 978,186 1000,198 1000,340 0,340 Z" Fill="#3D6778" Opacity="0.65"/>
+                <Path Data="M 0,245 L 77,226 145,245 201,232 249,249 309,222 362,241 417,215 463,235 511,210 554,221 588,203 636,227 671,211 720,234 763,220 801,232 850,215 897,234 936,216 1000,237 1000,340 0,340 Z" Fill="#31596B"/>
+                <Path Data="M 0,271 L 85,262 148,272 217,252 289,268 357,247 422,265 490,241 544,257 595,241 643,257 698,244 748,258 806,244 852,263 915,249 1000,264 1000,340 0,340 Z" Fill="#23485A"/>
+                <Path Data="M 0,301 C 105,283 175,301 247,287 C 331,273 365,303 440,284 C 509,267 552,288 624,278 C 688,268 722,287 784,275 C 852,262 922,278 1000,268 L 1000,340 0,340 Z" Fill="#17394C"/>
+
+                <!-- Remote settlement: warm rooms, a radio mast, and a landing light. -->
+                <Path Data="M 775,273 L 775,249 804,232 836,249 836,277 Z" Fill="#122F41"/>
+                <Path Data="M 771,250 L 804,230 839,249 837,254 804,238 774,255 Z" Fill="#5A7B84"/>
+                <Path Data="M 804,239 L 804,278 836,277 836,254 Z" Fill="#1B3A4B"/>
+                <Rectangle Canvas.Left="787" Canvas.Top="254" Width="9" Height="12" Fill="#D8BA82"/>
+                <Rectangle Canvas.Left="811" Canvas.Top="254" Width="8" Height="12" Fill="#E5CC96"/>
+                <Line X1="815" Y1="254" X2="815" Y2="266" Stroke="#42505A" StrokeThickness="1"/>
+                <Rectangle Canvas.Left="826" Canvas.Top="259" Width="6" Height="18" Fill="#0A2535"/>
+                <Path Data="M 845,274 L 845,258 870,247 892,257 892,277 Z" Fill="#163244"/>
+                <Path Data="M 841,259 L 868,244 895,256 895,261 868,250 845,264 Z" Fill="#567784"/>
+                <Rectangle Canvas.Left="853" Canvas.Top="262" Width="8" Height="8" Fill="#E0C38D"/>
+                <Rectangle Canvas.Left="878" Canvas.Top="261" Width="8" Height="9" Fill="#B19D70"/>
+                <Path Data="M 907,272 L 915,218 924,274 M 910,254 L 921,254 M 912,240 L 918,240 M 908,267 L 922,267 M 915,217 L 915,207" Stroke="#78919B" StrokeThickness="1.4"/>
+                <Path Data="M 904,221 L 925,221 M 908,215 L 921,215" Stroke="#78919B" StrokeThickness="1.4"/>
+                <Ellipse Canvas.Left="913.5" Canvas.Top="205" Width="3" Height="3" Fill="#ECC88B"/>
+                <Path Data="M 755,283 L 777,283 M 747,291 L 785,291" Stroke="#6A8990" StrokeThickness="2" Opacity="0.65"/>
+                <Ellipse Canvas.Left="750" Canvas.Top="279" Width="3" Height="3" Fill="#A4D3C9"/>
+
+                <!-- Near-ground silhouettes and a little path back to the outpost. -->
+                <Path Data="M 1000,340 L 790,340 834,306 823,284 830,280 851,307 832,340 Z" Fill="#31535D" Opacity="0.45"/>
+                <Path Data="M 602,300 L 610,281 618,300 613,299 620,309 602,309 607,299 Z M 657,294 L 666,270 675,294 670,292 678,306 654,306 662,292 Z M 956,292 L 967,265 978,292 972,290 980,304 954,304 962,290 Z" Fill="#102D3F"/>
+                <Path Data="M 0,325 C 114,314 180,329 281,318 C 396,305 486,330 579,318 C 658,308 744,332 820,322 C 887,313 939,324 1000,312 L 1000,340 0,340 Z" Fill="#102C3D"/>
+                <Path Data="M 704,329 L 714,315 729,317 736,330 Z M 563,331 L 572,323 581,329 Z M 934,330 L 946,320 963,323 968,334 Z" Fill="#1B3949"/>
+
+                <Rectangle Width="610" Height="340">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#B510293D" Offset="0"/>
+                            <GradientStop Color="#7010293D" Offset="0.65"/>
+                            <GradientStop Color="#0010293D" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+            </Canvas>
+        </Viewbox>
+    </Grid>
+</UserControl>
