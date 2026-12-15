@@ -110,7 +110,7 @@ public partial class MainWindow
         if (dialog.ShowDialog(this) != true) return;
         try
         {
-            var output = new StringBuilder($"RimLaunch 0.7.1 · {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n游戏：{installation?.Path}\n版本：{installation?.Version}\n数据：{settings.DataPath}\n\n当前待应用加载顺序：\n");
+            var output = new StringBuilder($"RimLaunch 0.8.0 · {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n游戏：{installation?.Path}\n版本：{installation?.Version}\n数据：{settings.DataPath}\n\n当前待应用加载顺序：\n");
             output.AppendLine(string.Join("\n", CurrentOrder()));
             foreach (var issue in currentIssues) output.AppendLine("\n" + issue.Summary + "\n" + issue.Detail);
             output.AppendLine("\n游戏日志：" + gameLog.FilePath + "\n" + gameLog.Content);

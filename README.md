@@ -8,14 +8,28 @@ RimLaunch 是一个独立的 Windows 环世界启动器。左边挑选模组，�
 
 ## 快速开始
 
-1. 从 [Releases](https://github.com/tothink-tik/RimLaunch/releases) 下载 `RimLaunch-0.7.1-Windows-x64.zip`。解压到可写文件夹，双击 `RimLaunch.exe`。GitHub 自动生成的 Source code 压缩包是源码。
+1. 从 [Releases](https://github.com/tothink-tik/RimLaunch/releases) 下载所需版本的 Windows x64 ZIP。解压到可写文件夹，双击 `RimLaunch.exe`。GitHub 自动生成的 Source code 压缩包是源码。
 2. 确认游戏和用户数据目录。自动检测失败时可以手动选择游戏程序。
 3. 在「模组」页加载游戏方案，或拖动左右两栏调整顺序。用「检查问题」核对结果。点击「应用更改」或启动游戏才会写入加载列表。
 4. 升级时先退出启动器和正在运行的 MCP 服务。保留 `launcher-data`，将压缩包中的程序与文档更新到原目录。更换目录后请重新复制 MCP 连接配置。
 
 适用于 Windows 10 2004 或更高版本的 x64 系统。发行包包含 .NET 运行库，首次启动需要解包。内置工坊使用 Edge WebView2 Runtime。游戏本体需自行安装。
 
+## Nexus Mods 下载与文件核对
+
+从 0.8.0 开始，选择「Nexus」，输入环世界模组名、N 网编号或模组链接。也可在模组列表中右键选择「在 Nexus 搜索」。只有主动浏览或搜索才打开官网。登录后按页面提示选择 Files → Manual Download。每次下载一个文件，可以取消，切换启动器页面不会丢失会话。若网页验证或第三方登录遇到问题，用浏览器下载后从本机导入。
+
+- 下载目录是 `launcher-data/nexus-downloads`，右栏列出最近 100 个压缩包。支持 ZIP、7z、RAR，每个文件最大 1 GiB。ZIP 直接点「预览安装」，7z 和 RAR 先解压再选「已解压目录」。不接管 nxm 协议，不需要 API 密钥。
+- 一个包只导入一份含 `About/About.xml` 的模组，解压后最多 15,000 项、1 GiB。安装前核对来源、版本、DLL 数量与哈希。确认后复核文件，在游戏的 Mods 下新建本地目录，默认停用。相同 Package ID、当前加载列表里已有的 ID 或游戏运行中都会阻止安装。请在「模组」页自行启用、排序并检查依赖。
+- 从下载栏或设置页选择「核对文件」，可以粘贴发布方提供的 64 位 SHA-256。设置页的「核对启动器」检查当前运行的 EXE。ZIP、EXE 和解压目录使用不同的指纹。用来核对下载的哈希值请从独立可信的渠道取得。
+- 点击「查询 VirusTotal」会用默认浏览器打开现有[哈希报告](https://docs.virustotal.com/docs/searching)。启动器只将哈希放入查询链接，不上传文件。没有报告时结果未知。哈希一致或未检出威胁都无法保证文件安全。DLL 可在游戏加载模组时运行代码，请谨慎选择来源。
+- 内置浏览器依赖 WebView2，Nexus 会话和缓存位于 `launcher-data/nexus-webview2`。使用后可在官网退出账号。下载需遵守站方的登录、权限及等待要求。不要公开整个 `launcher-data`。
+
+- 运行前可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath .\RimLaunch-0.8.0-Windows-x64.zip` 核对压缩包。已有源码时，运行 `.\scripts\verify-release.ps1 -Archive .\RimLaunch-0.8.0-Windows-x64.zip | Format-List` 可同时列出 ZIP 和包内两个 EXE 的哈希与查询链接。命令不解压、不运行程序、不联网。
+
 ## English
+
+In 0.8.0, open Nexus and use Files → Manual Download. If the site requires an external login, download in your browser and import the ZIP. Extract 7z and RAR first. Preview metadata, DLLs and SHA-256 before installing. New mods remain disabled. Verify file compares hashes locally. Only a click on the VirusTotal button opens a public report URL containing the digest. No file is uploaded. Missing reports mean unknown risk.
 
 Download the Windows x64 ZIP from [Releases](https://github.com/tothink-tik/RimLaunch/releases/latest), extract it into a writable folder and run `RimLaunch.exe`. Select **English** from the globe menu in the top-right corner. Verify the installation and save folders. Drag mods between the two lists, review dependencies and select **Apply changes** to write your order.
 
@@ -23,11 +37,15 @@ The local MCP server is optional. AI proposals are reviewed in the launcher. Log
 
 ## Русский
 
+В версии 0.8.0 откройте Nexus и выберите Files → Manual Download. При проблемах со входом скачайте ZIP в браузере и импортируйте его. Сначала распакуйте 7z и RAR. Проверьте описание, DLL и SHA-256 перед установкой. Новые моды останутся выключенными. Сравнение хешей выполняется локально. По кнопке VirusTotal открывается страница с хешем, сам файл не отправляется. Если отчёта нет, результат неизвестен.
+
 Скачайте ZIP для Windows x64 в разделе [Releases](https://github.com/tothink-tik/RimLaunch/releases/latest), распакуйте в папку с правом записи и запустите `RimLaunch.exe`. Нажмите на глобус справа вверху и выберите **Русский**. Проверьте папки игры и сохранений. Перетащите моды из левого списка в правый, проверьте зависимости и нажмите **Применить**.
 
 Локальный сервер MCP подключается по желанию. Изменения от ИИ требуют вашего подтверждения. Для фрагментов журнала нужно отдельное разрешение. При обновлении сохраните папку `launcher-data` и не передавайте её другим людям. [Русский интерфейс](docs/home-ru.png)
 
 ## 繁體中文
+
+0.8.0 可從 Nexus 的 Files → Manual Download 下載檔案，也能匯入本機 ZIP 或解壓縮後的資料夾。預覽後確認安裝，模組預設停用。可在設定中比對 SHA-256，按下查詢才會在瀏覽器開啟 VirusTotal 雜湊報告，不會上傳檔案。
 
 從 [Releases](https://github.com/tothink-tik/RimLaunch/releases/latest) 下載 Windows x64 壓縮檔，解壓縮後執行 `RimLaunch.exe`。點選右上角的地球圖示，選擇「繁體中文」。請先檢查遊戲與存檔目錄，再套用模組順序。升級時請保留 `launcher-data`。
 

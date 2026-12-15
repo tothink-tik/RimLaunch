@@ -200,11 +200,13 @@ public partial class MainWindow : Window
         ModsPage.Visibility = page == "Mods" ? Visibility.Visible : Visibility.Collapsed;
         SavesPage.Visibility = page == "Saves" ? Visibility.Visible : Visibility.Collapsed;
         SettingsPage.Visibility = page == "Settings" ? Visibility.Visible : Visibility.Collapsed;
+        NexusPage.Visibility = page == "Nexus" ? Visibility.Visible : Visibility.Collapsed;
+        if (page == "Nexus") RefreshNexusFiles();
         WorkshopPage.Visibility = page == "Workshop" ? Visibility.Visible : Visibility.Collapsed;
         DiagnosticsPage.Visibility = page == "Diagnostics" ? Visibility.Visible : Visibility.Collapsed;
         BackupsPage.Visibility = page == "Backups" ? Visibility.Visible : Visibility.Collapsed;
         McpPage.Visibility = page == "Mcp" ? Visibility.Visible : Visibility.Collapsed;
-        var nav = page switch { "Mods" => NavMods, "Saves" => NavSaves, "Settings" => NavSettings, "Workshop" => NavWorkshop, "Diagnostics" => NavDiagnostics, "Backups" => NavBackups, "Mcp" => NavMcp, _ => NavHome };
+        var nav = page switch { "Mods" => NavMods, "Saves" => NavSaves, "Settings" => NavSettings, "Workshop" => NavWorkshop, "Nexus" => NavNexus, "Diagnostics" => NavDiagnostics, "Backups" => NavBackups, "Mcp" => NavMcp, _ => NavHome };
         if (nav.IsChecked != true) nav.IsChecked = true;
         if (page == "Workshop" && IsLoaded) _ = EnsureWorkshopAsync();
         if (page == "Mods" && IsLoaded && selectedMod is not null && inlineDisplayedUrl != inlineModUrl) QueueInlineModDetails();
@@ -426,7 +428,7 @@ public partial class MainWindow : Window
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void Maximize_Click(object sender, RoutedEventArgs e) => ToggleMaximize();
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
-    private void Window_Closing(object? sender, CancelEventArgs e) { if (Busy) { e.Cancel = true; SetStatus("正在完成读写操作，请稍候再关闭。", true); } else if (!CanDiscardMods()) e.Cancel = true; else { isClosing = true; foreach(var release in detachLabels) release(); detachLabels.Clear(); scanCancellation?.Cancel(); CloseMcp(); ModDescription.CancelTranslation(); WorkshopDescription.CancelTranslation(); CloseInlineDetails(); processTimer.Stop(); browserLoadTimer.Stop(); launchedProcess?.Dispose(); workshopBrowser?.Dispose(); } }
+    private void Window_Closing(object? sender, CancelEventArgs e) { if (Busy) { e.Cancel = true; SetStatus("正在完成读写操作，请稍候再关闭。", true); } else if (!CanDiscardMods() || !CanCloseNexus()) e.Cancel = true; else { isClosing = true; foreach(var release in detachLabels) release(); detachLabels.Clear(); scanCancellation?.Cancel(); CloseMcp(); ModDescription.CancelTranslation(); WorkshopDescription.CancelTranslation(); CloseInlineDetails(); CloseNexus(); processTimer.Stop(); browserLoadTimer.Stop(); launchedProcess?.Dispose(); workshopBrowser?.Dispose(); } }
 
     private static DrawingImage MakeIcon()
     {

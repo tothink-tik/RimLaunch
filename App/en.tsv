@@ -218,7 +218,7 @@ AI 排序建议预览	AI proposal preview
 仅清理超额的自动备份；手动、恢复前和可用配置备份会保留。	Only excess automatic copies are removed. Manual, pre-restore and working backups are kept.
 恢复默认数据路径	Use default data folder
 保存当前启动配置	Save active profile
-RimLaunch · 边缘领航   0.7.1	RimLaunch · Frontier   0.7.1
+RimLaunch · 边缘领航   0.8.0	RimLaunch · Frontier   0.8.0
 独立制作的环世界启动器，布局灵感来自 PCL2。与 Ludeon Studios、PCL 无隶属关系。	Independent RimWorld launcher inspired by PCL2. Unaffiliated with Ludeon Studios or PCL.
 环世界官网 ↗	RimWorld site ↗
 打开配置备份 ↗	Config backups ↗
@@ -827,3 +827,88 @@ RimWorld 游戏程序|RimWorldWin64.exe;RimWorldWin.exe;RimWorld.exe	RimWorld ex
 未识别	Unknown
 文件丢失	Missing file
 界面语言	Interface language
+请使用 Manual Download。外部登录请改用浏览器。	Choose Manual Download. Use your browser for external sign-in.
+正在连接 Nexus Mods…	Connecting to Nexus Mods…
+在官方页面登录并选好版本，点击 Files → Manual Download。	Sign in on Nexus, choose a version, then select Files → Manual Download.
+页面未加载成功。请刷新或在浏览器中下载，再从本机导入。	Page unavailable. Reload or download in your browser and import the file.
+无法打开内置网页。请检查 WebView2，或在浏览器中下载。	Check WebView2 or download in your browser.
+收起下载栏	Hide downloads
+显示下载栏	Show downloads
+请等当前下载完成或取消后再试。	Wait for the current download or cancel it first.
+正在下载，完成后可预览文件。	Downloading. Preview will be available when finished.
+无法保存下载，请检查目录权限。	Cannot save the download. Check folder permissions.
+下载完成。请先核对来源和文件。	Downloaded. Verify the source and file first.
+文件超过 1 GiB，下载已停止。	Download stopped. File exceeds 1 GiB.
+下载已取消。	Download cancelled.
+下载中断，请重新选择文件。	Download interrupted. Select the file again.
+未得到完整文件，请检查目录权限并重新下载。	Incomplete file. Check folder permissions and try again.
+关闭将取消当前 Nexus 下载。	Closing will cancel the Nexus download in progress.
+取消下载	Cancel download
+预览安装	Preview install
+核对文件	Verify file
+请先解压 7z 或 RAR，再选择模组文件夹。	Extract the 7z or RAR, then choose the mod folder.
+选择 ZIP	Choose ZIP
+已解压目录	Extracted folder
+正在读取文件并计算 SHA-256…	Reading file and calculating SHA-256…
+请先连接有效的环世界安装目录。	Select a valid RimWorld installation first.
+相同 Package ID 已安装或在加载列表中，未覆盖任何模组。	Package ID already installed or in the load order. No mod overwritten.
+只安装到本地 Mods，保持停用并保留当前排序。	Installs to the local Mods folder, disabled. Your load order stays unchanged.
+文件数	Files
+含 DLL，游戏启用模组时可能执行第三方代码。	Contains DLLs. The game may run third-party code when this mod is enabled.
+仅安装可信来源的模组。结构检查和哈希核对无法证明文件无毒。	Only install trusted mods. File structure and hash checks cannot rule out malware.
+目录指纹	Folder fingerprint
+安装预览	Review installation
+确认安装	Confirm install
+正在复核模组并安装…	Checking the mod again and installing…
+文件已安装，请刷新模组列表。	Files installed. Refresh your mod list.
+安装成功。可在模组列表中启用。	Installed. Enable it in the mods list when ready.
+已安装到本地	Installed locally
+在模组列表中查看	Show in mods list
+已在本机计算 SHA-256。	SHA-256 calculated locally.
+文件核对	File verification
+可粘贴发布者提供的 SHA-256 进行比对。	Paste the publisher’s SHA-256 to compare.
+只有点击查询才会在浏览器中打开 VirusTotal，链接仅包含文件哈希。不会上传文件。	VirusTotal opens only on request. The link contains the hash only. No file is uploaded.
+无报告表示结果未知。哈希一致只能说明文件相同，无法保证无毒。	No report means the result is unknown. Matching hashes verify the file identity, not its safety.
+粘贴 SHA-256	Paste SHA-256
+需要完整的 64 位十六进制 SHA-256。	Enter all 64 hexadecimal digits of the SHA-256.
+SHA-256 一致。请确认校验值来自可信发布者。	SHA-256 matches. Verify that the expected hash came from a trusted publisher.
+SHA-256 不一致，请勿运行或安装该文件。	SHA-256 mismatch. Do not run or install this file.
+复制 SHA-256	Copy SHA-256
+已复制 SHA-256。	SHA-256 copied.
+查询 VirusTotal ↗	Check VirusTotal ↗
+只查询哈希，不上传文件。无报告不代表安全。	Looks up the hash without uploading. No report does not imply safety.
+模组包包含不安全的文件路径。	The package contains an unsafe path.
+模组包包含程序、快捷方式或脚本，已拒绝导入。	Package blocked due to executables, shortcuts or scripts.
+请选择本地 ZIP 或解压后的单个模组文件夹。	Choose a local ZIP or one extracted mod folder.
+压缩包过大，最大 1 GiB。	Archive exceeds the 1 GiB limit.
+解压上限为 15,000 项和 1 GiB。	Limit of 15,000 entries and 1 GiB unpacked.
+模组包包含重名文件。	Duplicate filenames in the package.
+模组包包含链接或特殊文件。	Package contains links or special files.
+需要且只能有一个 About/About.xml。多模组包请先解压并逐个导入。	Expected exactly one About/About.xml. Extract packs and import each mod separately.
+About.xml 超过 1 MiB。	About.xml exceeds 1 MiB.
+文件长度与预期不一致。	Unexpected file length.
+About.xml 中缺少有效的模组信息或 Package ID。	Missing or invalid metadata or Package ID in About.xml.
+文件在预览后发生变化，请重新预览。	Files changed after preview. Review them again.
+请填写关键词、N 网编号或环世界模组链接。	Enter keywords, a Nexus ID, or a RimWorld mod link.
+只支持 Nexus Mods 的环世界模组链接。	Only RimWorld mod links on Nexus Mods are supported.
+只接收来自 Nexus 的 ZIP、7z、RAR 文件，最大 1 GiB。	Only ZIP, 7z and RAR from Nexus, up to 1 GiB.
+SHA-256 无效。	Invalid SHA-256.
+在浏览器中打开 ↗	Open in browser ↗
+N 网首页	Nexus home
+搜索 Nexus	Search Nexus
+模组名、N 网编号或链接	Mod name, Nexus ID or link
+探索环世界模组	Explore RimWorld mods
+浏览 Nexus Mods  →	Browse Nexus Mods  →
+无需 API Key，下载完成后由你确认安装。	No API key needed. You approve each installation.
+打开目录 ↗	Open folder ↗
+下载管理	Downloads
+支持 ZIP、7z、RAR，单个最大 1 GiB。	ZIP, 7z and RAR up to 1 GiB each.
+刷新下载列表	Refresh downloads
+已下载	Downloaded
+下载完成的文件会显示在这里	Completed downloads appear here
+从本机导入	Import locally
+7z / RAR 请先解压。安装后默认停用。	Extract 7z / RAR first. Mods start disabled.
+核对文件 · VirusTotal ↗	Verify file · VirusTotal ↗
+内置网页使用独立登录会话。也可以用浏览器下载，再从本机导入。	Separate login session. You can also download in a browser and import the file.
+在 Nexus 搜索	Find on Nexus
+核对启动器	Verify launcher

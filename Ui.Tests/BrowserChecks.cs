@@ -63,7 +63,7 @@ internal static partial class Program
             while (!condition())
             {
                 if (errors.Count > 0) throw new AggregateException("Unhandled WPF/browser exception", errors);
-                if (DateTime.UtcNow > limit) throw new TimeoutException(name + " | " + Get<TextBlock>(window, "InlineModStatus").Text + " | " + Get<TextBlock>(window, "InlineModErrorText").Text);
+                if (DateTime.UtcNow > limit) throw new TimeoutException(name + " | " + Get<TextBlock>(window, "NexusStatus").Text + " | " + Get<TextBlock>(window,"NexusNote").Text + " | " + Get<TextBlock>(window, "InlineModStatus").Text + " | " + Get<TextBlock>(window, "InlineModErrorText").Text);
                 await Task.Delay(25);
             }
             if (errors.Count > 0) throw new AggregateException("Unhandled WPF/browser exception", errors);
@@ -173,6 +173,54 @@ internal static partial class Program
                 Check(browser.Source.Contains("id=2879080074") && !reader.OriginalText.Contains("Local fallback"), "live Steam workshop page loads and exposes its public description");
                 File.WriteAllText(Path.Combine(root, "live-steam-result.txt"), Get<TextBlock>(window, "InlineModStatus").Text + "\nDescription length: " + reader.OriginalText.Length);
             }
+            Call(window,"ShowPage","Nexus");
+            var nexusInit = (Task)Call(window,"InitializeNexusBrowserAsync")!;
+            SetField("nexusInitialization",nexusInit);
+            await nexusInit.WaitAsync(TimeSpan.FromSeconds(30));
+            var nexus = JourneyField<WebView2CompositionControl>(window,"nexusBrowser").CoreWebView2;
+            Check(nexus.Environment.UserDataFolder != browser.Environment.UserDataFolder &&
+                !nexus.Settings.IsWebMessageEnabled && !nexus.Settings.AreHostObjectsAllowed &&
+                !nexus.Settings.IsPasswordAutosaveEnabled, "isolated Nexus browser has no native bridge or password saving");
+            var package = new MemoryStream();
+            using(var archive = new System.IO.Compression.ZipArchive(package,System.IO.Compression.ZipArchiveMode.Create,true))
+            {
+                using var writer = new StreamWriter(archive.CreateEntry("Fixture/About/About.xml").Open());
+                writer.Write("<ModMetaData><name>Browser fixture</name><packageId>test.download</packageId></ModMetaData>");
+            }
+            var payload = package.ToArray();
+            bool ready = false;
+            nexus.AddWebResourceRequestedFilter("*",CoreWebView2WebResourceContext.All);
+            nexus.WebResourceRequested += (_,e) =>
+            {
+                bool download = e.Request.Uri.EndsWith("/file.zip");
+                var bytes = download ? payload : Encoding.UTF8.GetBytes("<!doctype html><a id='get' href='/file.zip'>Manual Download</a>");
+                var stream = new MemoryStream(bytes); streams.Add(stream);
+                e.Response = nexus.Environment.CreateWebResourceResponse(stream,200,"OK",download
+                    ? "Content-Type: application/zip\r\nContent-Disposition: attachment; filename=\"test-nexus.zip\"\r\nContent-Length: " + bytes.Length
+                    : "Content-Type: text/html; charset=utf-8");
+            };
+            nexus.DOMContentLoaded += (_,_)=>ready=true;
+            Get<TextBox>(window,"NexusQuery").Text="824";
+            await (Task)Call(window,"OpenNexusAsync")!;
+            await Until(()=>ready,"Nexus fixture listing");
+            Check(nexus.Source.EndsWith("rimworld/mods/824?tab=files"), "Nexus numeric ID opens official files tab");
+            await nexus.ExecuteScriptAsync("document.getElementById('get').click()");
+            await Until(()=>service.NexusArchives().Length > 0 || Get<TextBlock>(window,"NexusNote").Text.Contains("中断") ||
+                Get<TextBlock>(window,"NexusNote").Text.Contains("未得到"),"Nexus archive transfer");
+            var finished = service.NexusArchives();
+            Check(finished.Length == 1 && File.ReadAllBytes(finished[0].FullName).SequenceEqual(payload) &&
+                service.PreviewNexus(finished[0].FullName).PackageId=="test.download" &&
+                Get<StackPanel>(window,"NexusList").Children.Count==1, "real WebView2 download saves exact ZIP into launcher queue");
+            Check(!Directory.Exists(Path.Combine(game,"Mods")) && !Directory.EnumerateFiles(service.NexusDownloadsDirectory,"*.partial").Any(),
+                "download does not implicitly install or leave a partial file");
+            var nexusSource=nexus.Source;
+            nexus.Navigate("https://example.com/");
+            await Until(()=>Get<TextBlock>(window,"NexusStatus").Text.Contains("外部登录"), "Nexus external origin block");
+            Check(nexus.Source==nexusSource,"Nexus blocks external navigation");
+            Call(window,"ShowPage","Home");
+            Call(window,"ShowPage","Nexus");
+            Check(ReferenceEquals(nexus,JourneyField<WebView2CompositionControl>(window,"nexusBrowser").CoreWebView2) && nexus.Source==nexusSource,
+                "Nexus page persists across launcher tabs");
             Check(before.SequenceEqual(File.ReadAllBytes(config)), "all browser workflows leave game configuration unchanged");
             Check(errors.Count == 0, "no unhandled dispatcher exceptions occurred during browser workflows");
         }

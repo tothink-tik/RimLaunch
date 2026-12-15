@@ -189,7 +189,7 @@ public partial class MainWindow
             {
                 Watch(f,ToolTipService.ToolTipProperty,false);
                 Watch(f,AutomationProperties.NameProperty,false);
-                if(f is TextBlock t && t.Name is not ("SaveMatchTitle" or "InspectTitle" or "InspectHint" or "ModDetails" or "RecentSaveText" or "CurrentLanguage"))
+                if(f is TextBlock t && t.Name is not ("SaveMatchTitle" or "InspectTitle" or "InspectHint" or "ModDetails" or "NexusTransfer" or "RecentSaveText" or "CurrentLanguage"))
                     Watch(t,TextBlock.TextProperty,t.Name.Length>0);
                 if(f is TextBox b && b.IsReadOnly && b.Name=="BackupDetail")Watch(f,TextBox.TextProperty,true);
                 if(f is HeaderedContentControl)Watch(f,HeaderedContentControl.HeaderProperty,false);
@@ -212,6 +212,7 @@ public partial class MainWindow
         else ModDetails.Text=L("选中模组查看介绍、作者与依赖。");
         if(SaveList.SelectedItem==null) SaveMatchTitle.Text=L("选择左侧存档");
         UpdateRecentSave();UpdateDiagnosticView();RefreshMcpPreview();
+        if (NexusPage.Visibility == Visibility.Visible) RefreshNexusFiles();
         ModDescription.RefreshHint();WorkshopDescription.RefreshHint();
         if(persist)SetStatus(code switch{"ru-RU"=>"Язык интерфейса сохранён.","en-US"=>"English · Interface language saved.","zh-TW"=>"已儲存繁體中文介面偏好。",_=>"已保存简体中文界面偏好。"});
     }

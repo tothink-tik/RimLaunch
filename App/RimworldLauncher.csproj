@@ -8,7 +8,7 @@
     <AssemblyName>RimLaunch</AssemblyName>
     <ApplicationIcon>Assets\RimLaunch.ico</ApplicationIcon>
     <RootNamespace>RimworldLauncher</RootNamespace>
-    <Version>0.7.1</Version>
+    <Version>0.8.0</Version>
     <Product>RimLaunch · 边缘领航</Product>
     <Description>RimWorld desktop launcher</Description>
   </PropertyGroup>

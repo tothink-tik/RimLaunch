@@ -6,7 +6,7 @@
   <Image x:Name="LauncherBackgroundImage" Grid.RowSpan="4" Stretch="UniformToFill" IsHitTestVisible="False"/>
   <Border x:Name="LauncherBackgroundShade" Grid.RowSpan="4" Background="#101720" Opacity="0.65" Visibility="Collapsed" IsHitTestVisible="False"/>
   <Grid Background="#0B101D" MouseLeftButtonDown="TitleBar_MouseDown">
-   <StackPanel Orientation="Horizontal" Margin="22,0" VerticalAlignment="Center"><TextBlock Text="RIMLAUNCH" FontFamily="Bahnschrift" Foreground="#9AACC9" FontSize="11"/><TextBlock Text="  /  0.7.1" FontFamily="Consolas" Foreground="#7188AC" FontSize="10"/></StackPanel>
+   <StackPanel Orientation="Horizontal" Margin="22,0" VerticalAlignment="Center"><TextBlock Text="RIMLAUNCH" FontFamily="Bahnschrift" Foreground="#9AACC9" FontSize="11"/><TextBlock Text="  /  0.8.0" FontFamily="Consolas" Foreground="#7188AC" FontSize="10"/></StackPanel>
    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
     <Button x:Name="LanguageButton" Style="{StaticResource Quiet}" Click="Language_Click" Padding="10,3" Margin="0,0,9,0" AutomationProperties.Name="界面语言">
      <StackPanel Orientation="Horizontal">
@@ -24,7 +24,7 @@
  <Path Data="M9,35 L25,8 L39,35 L24,28 Z" Fill="#FFC37C"/><Path Data="M25,15 L23,29 L33,31 Z" Fill="#E68652"/>
  <Ellipse Width="5" Height="5" Fill="#FBE3AA" Canvas.Left="36" Canvas.Top="5"/>
  </Canvas></Viewbox><StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Text="边缘领航" FontSize="20" FontWeight="Bold"/><TextBlock Text="R I M L A U N C H" FontSize="9" FontFamily="Bahnschrift" Foreground="#A4B6DA" Margin="0,3,0,0"/></StackPanel></StackPanel>
-   <Viewbox Grid.Column="1" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><RadioButton x:Name="NavHome" Style="{StaticResource Nav}" Tag="Home" AutomationProperties.Name="启航" GroupName="Nav" Checked="Navigate_Checked" IsChecked="True"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M 3,10 L12,2 L21,10 V21 H15 V14 H9 V21 H3 Z"/><TextBlock Text="启航" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavMods" Style="{StaticResource Nav}" Tag="Mods" AutomationProperties.Name="模组" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M2,7 L12,2 L22,7 L12,12 Z M2,12 L12,17 L22,12 M2,17 L12,22 L22,17"/><TextBlock Text="模组" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavSaves" Style="{StaticResource Nav}" Tag="Saves" AutomationProperties.Name="存档" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M4,3 H16 L21,8 V21 H4 Z M8,3 V10 H16 V3 M8,21 V14 H17 V21"/><TextBlock Text="存档" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavWorkshop" Style="{StaticResource Nav}" Tag="Workshop" AutomationProperties.Name="工坊" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M12,2 L21,7 V17 L12,22 L3,17 V7 Z M3,7 L12,12 L21,7 M12,12 V22 M7.5,4.5 L16.5,9.5"/><TextBlock Text="工坊" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavDiagnostics" Style="{StaticResource Nav}" Tag="Diagnostics" AutomationProperties.Name="报错" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M12,2 L23,21 H1 L12,2 Z M12,8 V14 M12,17 V18"/><TextBlock Text="报错" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavBackups" Style="{StaticResource Nav}" Tag="Backups" AutomationProperties.Name="备份" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M4,7 A10,10 0 1 1 3,16 M3,2 V8 H9 M12,6 V13 L16,15"/><TextBlock Text="备份" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavMcp" Style="{StaticResource Nav}" Tag="Mcp" AutomationProperties.Name="AI" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M10,4 Q10.5,12 18,13 Q10.5,14 10,22 Q9,14 2,13 Q9,12 10,4 Z M18,1 Q18.5,5 22,5 Q18.5,5.5 18,9 Q17.4,5.5 14,5 Q17.4,5 18,1 Z"/><TextBlock Text="AI" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" Tag="Settings" AutomationProperties.Name="设置" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M10,2 H14 L15,5 L18,6 L21,6 L23,10 L20,12 L20,14 L22,17 L19,21 L16,20 L14,21 L13,23 H10 L9,20 L6,19 L3,20 L1,16 L4,13 L4,10 L2,8 L4,4 L8,5 Z M12,9 A3.5,3.5 0 1 0 12.001,9 Z"/><TextBlock Text="设置" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton></StackPanel></Viewbox>
+   <Viewbox Grid.Column="1" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><RadioButton x:Name="NavHome" Style="{StaticResource Nav}" Tag="Home" AutomationProperties.Name="启航" GroupName="Nav" Checked="Navigate_Checked" IsChecked="True"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M 3,10 L12,2 L21,10 V21 H15 V14 H9 V21 H3 Z"/><TextBlock Text="启航" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavMods" Style="{StaticResource Nav}" Tag="Mods" AutomationProperties.Name="模组" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M2,7 L12,2 L22,7 L12,12 Z M2,12 L12,17 L22,12 M2,17 L12,22 L22,17"/><TextBlock Text="模组" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavSaves" Style="{StaticResource Nav}" Tag="Saves" AutomationProperties.Name="存档" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M4,3 H16 L21,8 V21 H4 Z M8,3 V10 H16 V3 M8,21 V14 H17 V21"/><TextBlock Text="存档" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavWorkshop" Style="{StaticResource Nav}" Tag="Workshop" AutomationProperties.Name="工坊" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M12,2 L21,7 V17 L12,22 L3,17 V7 Z M3,7 L12,12 L21,7 M12,12 V22 M7.5,4.5 L16.5,9.5"/><TextBlock Text="工坊" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavNexus" Style="{StaticResource Nav}" Tag="Nexus" AutomationProperties.Name="Nexus Mods" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M12,2 V15 M6,9 L12,15 L18,9 M3,15 V21 H21 V15"/><TextBlock Text="Nexus" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavDiagnostics" Style="{StaticResource Nav}" Tag="Diagnostics" AutomationProperties.Name="报错" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M12,2 L23,21 H1 L12,2 Z M12,8 V14 M12,17 V18"/><TextBlock Text="报错" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavBackups" Style="{StaticResource Nav}" Tag="Backups" AutomationProperties.Name="备份" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M4,7 A10,10 0 1 1 3,16 M3,2 V8 H9 M12,6 V13 L16,15"/><TextBlock Text="备份" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavMcp" Style="{StaticResource Nav}" Tag="Mcp" AutomationProperties.Name="AI" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M10,4 Q10.5,12 18,13 Q10.5,14 10,22 Q9,14 2,13 Q9,12 10,4 Z M18,1 Q18.5,5 22,5 Q18.5,5.5 18,9 Q17.4,5.5 14,5 Q17.4,5 18,1 Z"/><TextBlock Text="AI" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton><RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" Tag="Settings" AutomationProperties.Name="设置" GroupName="Nav" Checked="Navigate_Checked"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M10,2 H14 L15,5 L18,6 L21,6 L23,10 L20,12 L20,14 L22,17 L19,21 L16,20 L14,21 L13,23 H10 L9,20 L6,19 L3,20 L1,16 L4,13 L4,10 L2,8 L4,4 L8,5 Z M12,9 A3.5,3.5 0 1 0 12.001,9 Z"/><TextBlock Text="设置" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></RadioButton></StackPanel></Viewbox>
    <Button Grid.Column="2" Style="{StaticResource Quiet}" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="8" Click="Refresh_Click"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="17" Height="17" Data="M4,7 A10,10 0 1 1 3,16 M3,2 V8 H9 M12,6 V13 L16,15"/><TextBlock Text="刷新资料" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel></Button>
   </Grid></Border>
   <Grid x:Name="WorkspaceBody" Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition/></Grid.ColumnDefinitions>
@@ -174,6 +174,100 @@
       <Button Content="全部还原" Style="{StaticResource Quiet}" FontSize="11" Margin="0,0,10,0" Click="Refresh_Click"/><Button x:Name="ApplyModsButton" Content="应用更改" Style="{StaticResource Primary}" Click="ApplyMods_Click"/></StackPanel></Grid>
     </Grid>
 
+    <Grid x:Name="NexusPage" Visibility="Collapsed">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <DockPanel Margin="0,0,0,15">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+       <Button Content="在浏览器中打开 ↗" Style="{StaticResource Quiet}" Click="NexusExternal_Click" Margin="0,0,8,0"/>
+       <Button x:Name="NexusToggle" Content="收起下载栏" Click="NexusToggle_Click" Padding="14,8"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="Nexus" FontSize="26" FontWeight="Bold"/><TextBlock Text=" Mods" FontSize="26" Foreground="#FFBA77" FontWeight="SemiBold"/><TextBlock Text="  /  RIMWORLD" Foreground="#8FA6CE" FontFamily="Consolas" FontSize="12" VerticalAlignment="Bottom" Margin="4,0,0,4"/></StackPanel>
+     </DockPanel>
+     <DockPanel Grid.Row="1" Margin="0,0,0,13">
+      <Button x:Name="NexusBack" Content="←" Click="NexusHistory_Click" Tag="back" IsEnabled="False" Padding="13,7"/>
+      <Button x:Name="NexusNext" Content="→" Click="NexusHistory_Click" Tag="next" IsEnabled="False" Padding="13,7" Margin="6,0"/>
+      <Button Content="↻" Click="NexusHistory_Click" Tag="reload" Padding="13,7" ToolTip="重新加载页面"/>
+      <Button Content="N 网首页" Click="NexusHome_Click" Padding="13,7" Margin="6,0,10,0"/>
+      <Button DockPanel.Dock="Right" Content="搜索 Nexus" Margin="8,0,0,0" Style="{StaticResource Primary}" Click="NexusGo_Click"/>
+      <Grid>
+       <TextBox x:Name="NexusQuery" KeyDown="NexusQuery_KeyDown" MaxLength="2048" AutomationProperties.Name="模组名、N 网编号或链接"/>
+       <TextBlock Text="模组名、N 网编号或链接" Foreground="#8398B9" Margin="13,0,6,0" VerticalAlignment="Center" IsHitTestVisible="False">
+        <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=NexusQuery}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+       </TextBlock>
+      </Grid>
+     </DockPanel>
+     <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Card}" Background="#101927" ClipToBounds="True" Padding="1">
+       <Grid>
+        <ContentControl x:Name="NexusHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        <Border x:Name="NexusIntro" CornerRadius="11" ClipToBounds="True">
+         <Border.Background><RadialGradientBrush Center="0.50,0.33" RadiusX="0.74" RadiusY="0.73"><GradientStop Color="#2A3953"/><GradientStop Color="#111D30" Offset="0.72"/><GradientStop Color="#101827" Offset="1"/></RadialGradientBrush></Border.Background>
+         <Grid>
+          <Viewbox Stretch="UniformToFill" ClipToBounds="True" IsHitTestVisible="False">
+           <Canvas Width="800" Height="620">
+            <Path Data="M-50,456 Q440,76 920,129 M-40,479 Q457,100 910,147 M-60,491 Q440,116 890,168" Stroke="#154B749A" StrokeThickness="1.5"/>
+            <Path Data="M0,514 L101,492 L167,525 L283,484 L329,516 L402,503 L494,538 L649,443 L699,462 L832,384 V632 H0Z" Fill="#233654" Opacity=".47"/>
+            <Path Data="M0,487 L93,542 L170,525 L279,567 L452,545 L501,562 L575,507 L698,498 L807,446 V632 H0Z" Fill="#16253B"/>
+            <Path Data="M0,537 L119,549 L246,584 L361,568 L500,587 L586,533 L732,518 L803,470 V632 H0Z" Fill="#0E192B"/>
+            <Path Data="M149,167 h4 M271,97 h3 M597,126 h3 M541,72 h2 M667,226 h3 M706,349 h3 M162,403 h3 M196,329 h2 M336,63 h2 M246,252 h3 M614,299 h2 M75,274 h2 M429,105 h3 M558,390 h2" Stroke="#91B5DF" StrokeThickness="2"/>
+           </Canvas>
+          </Viewbox>
+          <Viewbox StretchDirection="DownOnly" Margin="24">
+           <StackPanel Width="470" HorizontalAlignment="Center">
+            <Canvas Width="192" Height="125" HorizontalAlignment="Center">
+             <Ellipse Width="106" Height="106" Canvas.Left="43" Canvas.Top="8" Stroke="#9A704F" StrokeThickness="1" StrokeDashArray="3,6"/>
+             <Ellipse Width="84" Height="84" Canvas.Left="54" Canvas.Top="19" Fill="#392D32" Stroke="#FFC78A" StrokeThickness="1.5"/>
+             <Path Data="M54,56 C-35,112 50,104 113,81 C193,51 193,18 136,38" Stroke="#F8B573" StrokeThickness="2.4"/>
+             <Ellipse Width="9" Height="9" Fill="#FFE2B9" Canvas.Left="153" Canvas.Top="53"/>
+             <Path Data="M96,39 V72 M80,57 L96,73 L112,57" Stroke="#FFCB91" StrokeThickness="5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            </Canvas>
+            <TextBlock Text="探索环世界模组" FontSize="26" FontWeight="SemiBold" TextAlignment="Center" Margin="0,14,0,8"/>
+            <TextBlock Text="在官方页面登录并选好版本，点击 Files → Manual Download。" Style="{StaticResource Muted}" TextAlignment="Center" FontSize="13" Margin="6,0,6,23"/>
+            <Button x:Name="NexusDiscover" Content="浏览 Nexus Mods  →" HorizontalAlignment="Center" Click="NexusHome_Click" Background="#FFBD81" Foreground="#211C21" BorderBrush="#FFCF99" FontWeight="SemiBold" Padding="24,12"/>
+            <TextBlock Text="无需 API Key，下载完成后由你确认安装。" Style="{StaticResource Muted}" FontSize="11" Margin="0,16,0,0" TextAlignment="Center"/>
+           </StackPanel>
+          </Viewbox>
+         </Grid>
+        </Border>
+       </Grid>
+      </Border>
+      <Grid Grid.Column="1" x:Name="NexusPane" Width="302" Margin="14,0,0,0">
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="15,12">
+        <StackPanel>
+         <DockPanel><Button DockPanel.Dock="Right" Content="打开目录 ↗" Style="{StaticResource Quiet}" Click="NexusFolder_Click" Padding="5,6" FontSize="11"/><TextBlock Text="下载管理" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/></DockPanel>
+         <StackPanel x:Name="NexusProgressArea" Visibility="Collapsed" Margin="0,8,0,0">
+          <TextBlock x:Name="NexusTransfer" TextTrimming="CharacterEllipsis" FontSize="12"/>
+          <ProgressBar x:Name="NexusProgress" Height="5" Margin="0,8" Background="#252F45" Foreground="#FFBE83"/>
+          <DockPanel><Button DockPanel.Dock="Right" Content="取消下载" Style="{StaticResource Quiet}" Padding="4,2" Click="NexusCancel_Click" FontSize="11"/><TextBlock x:Name="NexusBytes" Style="{StaticResource Muted}" VerticalAlignment="Center"/></DockPanel>
+         </StackPanel>
+         <TextBlock x:Name="NexusNote" Text="支持 ZIP、7z、RAR，单个最大 1 GiB。" Style="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/>
+        </StackPanel>
+       </Border>
+       <Border Grid.Row="1" Style="{StaticResource Card}" Padding="14,10,12,13">
+        <DockPanel>
+         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8"><Button DockPanel.Dock="Right" Content="↻" ToolTip="刷新下载列表" Style="{StaticResource Quiet}" FontSize="15" Padding="7,4" Click="NexusRefresh_Click"/><TextBlock Text="已下载" VerticalAlignment="Center" FontWeight="SemiBold"/></DockPanel>
+         <Grid>
+          <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="NexusList"/></ScrollViewer>
+          <StackPanel x:Name="NexusEmpty" VerticalAlignment="Center" Margin="6,0,6,12">
+           <Path Data="M2,14 L8,2 H26 L32,14 V23 H2Z M2,14 H12 L14,17 H20 L22,14 H32" Stroke="#6080A5" StrokeThickness="1.8" StrokeLineJoin="Round" HorizontalAlignment="Center"/>
+           <TextBlock Text="下载完成的文件会显示在这里" Style="{StaticResource Muted}" TextAlignment="Center" Margin="0,10,0,0" FontSize="11"/>
+          </StackPanel>
+         </Grid>
+        </DockPanel>
+       </Border>
+       <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,10,0,0" Padding="15,13">
+        <StackPanel><TextBlock Text="从本机导入" FontWeight="SemiBold" Margin="0,0,0,8"/>
+         <UniformGrid Columns="2"><Button Content="选择 ZIP" Click="NexusZip_Click" Padding="4,8" FontSize="12" Margin="0,0,4,0"/><Button Content="已解压目录" Click="NexusUnpacked_Click" Padding="4,8" FontSize="12" Margin="4,0,0,0"/></UniformGrid>
+         <TextBlock Text="7z / RAR 请先解压。安装后默认停用。" Style="{StaticResource Muted}" FontSize="11" Margin="0,9,0,6"/>
+         <Button Content="核对文件 · VirusTotal ↗" Click="CheckFile_Click" Style="{StaticResource Quiet}" HorizontalAlignment="Left" Padding="0,5" FontSize="12"/>
+        </StackPanel>
+       </Border>
+      </Grid>
+     </Grid>
+     <TextBlock Grid.Row="3" x:Name="NexusStatus" Text="内置网页使用独立登录会话。也可以用浏览器下载，再从本机导入。" FontSize="11" Foreground="#9FB4D2" TextTrimming="CharacterEllipsis" Margin="1,10,0,0"/>
+    </Grid>
     <Grid x:Name="WorkshopPage" Visibility="Collapsed">
      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
      <Grid Margin="0,0,0,13"><StackPanel><TextBlock Text="Steam 创意工坊与商店" FontSize="25" FontWeight="SemiBold"/><TextBlock Text="左侧浏览官方详情，右侧滚动阅读与翻译。" Foreground="#A0B2CF" Margin="0,7,0,0" FontSize="12"/></StackPanel><Button x:Name="ReturnToModsButton" Content="← 返回模组列表" Visibility="Collapsed" Tag="Mods" Click="PageButton_Click" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource Quiet}"/></Grid>
@@ -269,7 +363,7 @@
      </StackPanel></Border>
      <Border Style="{StaticResource Card}" Margin="0,16,0,0"><StackPanel><TextBlock Text="启动偏好" FontSize="16" FontWeight="SemiBold"/><TextBlock Text="附加启动参数" Foreground="#A6BBC9" Margin="0,18,0,8"/><TextBox x:Name="ArgumentsInput" AutomationProperties.Name="附加启动参数"/><TextBlock Text="例如 -popupwindow。自定义数据目录会自动传入游戏。" Style="{StaticResource Muted}" FontSize="10" Margin="0,7,0,15"/><CheckBox x:Name="MinimizeCheck" Content="游戏启动后最小化领航"/><CheckBox x:Name="AutoBackupCheck" Content="启动前备份有变化的存档" Margin="0,16,0,12"/><StackPanel Orientation="Horizontal"><TextBlock Text="每个存档保留自动备份份数" VerticalAlignment="Center" Foreground="#A6BBC9"/><TextBox x:Name="BackupRetentionInput" Text="3" Width="65" Margin="12,0,0,0" AutomationProperties.Name="自动备份保留数量"/></StackPanel><TextBlock Text="仅清理超额的自动备份；手动、恢复前和可用配置备份会保留。" Style="{StaticResource Muted}" FontSize="10" Margin="0,8,0,0"/></StackPanel></Border>
      <Grid Margin="0,18,0,22"><Button Content="恢复默认数据路径" HorizontalAlignment="Left" Style="{StaticResource Quiet}" Click="DefaultData_Click"/><Button Content="保存当前启动配置" HorizontalAlignment="Right" Style="{StaticResource Primary}" Click="SaveSettings_Click"/></Grid>
-     <Border BorderBrush="#2B3948" BorderThickness="0,1,0,0" Padding="0,18,0,0"><StackPanel><TextBlock Text="RimLaunch · 边缘领航   0.7.1" Foreground="#93AAB9" FontSize="12"/><TextBlock Text="独立制作的环世界启动器，布局灵感来自 PCL2。与 Ludeon Studios、PCL 无隶属关系。" Style="{StaticResource Muted}" FontSize="10" Margin="0,7,0,10"/><StackPanel Orientation="Horizontal"><Button Content="环世界官网 ↗" Style="{StaticResource Quiet}" Padding="0,6,18,6" Tag="official" Click="Link_Click"/><Button Content="打开配置备份 ↗" Style="{StaticResource Quiet}" Padding="0,6,18,6" Tag="config" Click="OpenFolder_Click"/><Button Content="启动器数据 ↗" Style="{StaticResource Quiet}" Padding="0,6" Tag="launcher" Click="OpenFolder_Click"/></StackPanel></StackPanel></Border>
+     <Border BorderBrush="#2B3948" BorderThickness="0,1,0,0" Padding="0,18,0,0"><StackPanel><TextBlock Text="RimLaunch · 边缘领航   0.8.0" Foreground="#93AAB9" FontSize="12"/><TextBlock Text="独立制作的环世界启动器，布局灵感来自 PCL2。与 Ludeon Studios、PCL 无隶属关系。" Style="{StaticResource Muted}" FontSize="10" Margin="0,7,0,10"/><StackPanel Orientation="Horizontal"><Button Content="核对启动器" Style="{StaticResource Quiet}" Padding="0,6,18,6" Click="CheckLauncher_Click"/><Button Content="核对文件" Style="{StaticResource Quiet}" Padding="0,6,18,6" Click="CheckFile_Click"/><Button Content="环世界官网 ↗" Style="{StaticResource Quiet}" Padding="0,6,18,6" Tag="official" Click="Link_Click"/><Button Content="打开配置备份 ↗" Style="{StaticResource Quiet}" Padding="0,6,18,6" Tag="config" Click="OpenFolder_Click"/><Button Content="启动器数据 ↗" Style="{StaticResource Quiet}" Padding="0,6" Tag="launcher" Click="OpenFolder_Click"/></StackPanel></StackPanel></Border>
     </StackPanel></ScrollViewer>
    </Grid>
   </Grid>
@@ -284,6 +378,6 @@
     </Grid>
    </Border>
   </Grid>
-  <Border Grid.Row="3" Background="#0C1321" BorderBrush="#253248" BorderThickness="0,1,0,0"><Grid Margin="22,0"><TextBlock x:Name="StatusText" Text="准备连接你的边缘世界。" Foreground="#90A6B7" FontSize="10" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,165,0"/><TextBlock Text="RIMLAUNCH  0.7.1   /   WINDOWS" Foreground="#7890B6" FontFamily="Consolas" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
+  <Border Grid.Row="3" Background="#0C1321" BorderBrush="#253248" BorderThickness="0,1,0,0"><Grid Margin="22,0"><TextBlock x:Name="StatusText" Text="准备连接你的边缘世界。" Foreground="#90A6B7" FontSize="10" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,165,0"/><TextBlock Text="RIMLAUNCH  0.8.0   /   WINDOWS" Foreground="#7890B6" FontFamily="Consolas" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
  </Grid></Border>
 </Window>

@@ -143,6 +143,7 @@ var fallbackMetadata = service.ScanMods(installation with { Version = "1.9.0" })
 Check(fallbackMetadata.Dependencies.SequenceEqual(["base.dep"]) && fallbackMetadata.IncompatibleWith.SequenceEqual(["base.conflict"]) && fallbackMetadata.LoadBefore.SequenceEqual(["base.before", "forced.before"]) && fallbackMetadata.LoadAfter.SequenceEqual(["base.after", "forced.after"]), "missing version entry falls back to base metadata");
 Check(service.ValidateMods(mods.Append(currentMetadata), ["ludeon.rimworld", "test.versioned"], "1.7.4985").Any(i => i.Category == "依赖缺失" && i.Detail.Contains("brrainz.harmony")), "diagnostics catch missing version-scoped Harmony dependency");
 CheckNewFeatures();
+CheckNexus();
 if(args.Length==2 && args[0]=="--inspect-library")
 {
     var real=service.InspectInstallation(args[1])??throw new Exception("Game directory unavailable");
@@ -226,6 +227,73 @@ void CheckNewFeatures()
     Check(halves.Next.Length==0 && halves.Candidates.SequenceEqual(["b"]),"confirmed split isolates candidate");
     svc.SaveRun(new(DateTime.Now,"test",["a"],123,12,0,1,2,null,new()));
     Check(svc.RecentRuns().Single().PeakBytes==123,"run report persists locally");
+}
+
+void CheckNexus()
+{
+    var svc = new LauncherService(Path.Combine(root, "nexus-data"), () => false);
+    var s = new LauncherSettings { GamePath = game, DataPath = data, WorkshopPath = installation!.WorkshopPath };
+    var directory = svc.PrepareNexusDirectory();
+    const string site = "https://www.nexusmods.com/rimworld/mods/824";
+    const string cdn = "https://example.nexus-cdn.com/file.zip?token=private";
+    Check(NexusSite.Browse(site+"?ticket=secret") == NexusSite.Browse("824") && NexusSite.Browse("824") == site+"?tab=files", "Nexus link removes query secrets");
+    Check(NexusSite.Browse("A & B").EndsWith("A%20%26%20B"), "Nexus search escapes keywords");
+    foreach (var address in new[] { "https://notnexusmods.com", "https://evil.nexusmods.com.nowhere.org", "http://www.nexusmods.com", "https://login@www.nexusmods.com", "https://www.nexusmods.com:8443/" })
+        Check(!NexusSite.IsSite(address), "Nexus rejects unsafe origin " + address);
+    Throws<ArgumentException>(() => NexusSite.Browse("https://www.nexusmods.com/skyrim/mods/123"), "Nexus rejects wrong game");
+    var safe = NexusSite.ArchiveName(site, cdn, @"C:\tmp\A (2).ZIP", null);
+    Check(!safe.Contains("private") && safe == Path.GetFileName(safe) && safe.EndsWith("-A (2).zip") && safe != NexusSite.ArchiveName(site, cdn, "A (2).ZIP", 1), "download name unique and private");
+    Throws<InvalidDataException>(() => NexusSite.ArchiveName(site, cdn, "bad.exe", 8), "executable download rejected");
+    Throws<InvalidDataException>(() => NexusSite.ArchiveName(site, cdn, "bad.zip", NexusSite.MaxBytes+1), "oversize download rejected");
+    Throws<InvalidDataException>(() => NexusSite.ArchiveName(site, "https://example.com", "bad.zip", null), "offsite download rejected");
+    var zip = Path.Combine(directory, safe);
+    var info = "<ModMetaData><name>Nexus test</name><packageId>demo.nexus</packageId><author>QA</author><supportedVersions><li>1.7</li></supportedVersions></ModMetaData>";
+    void Archive(string other = "wrapper/1.7/Assemblies/test.dll", string? xml = null, bool link = false)
+    {
+        using var f = File.Create(zip);
+        using var a = new System.IO.Compression.ZipArchive(f, System.IO.Compression.ZipArchiveMode.Create);
+        using (var w = new StreamWriter(a.CreateEntry("wrapper/About/About.xml").Open())) w.Write(xml ?? info);
+        var item = a.CreateEntry(other);
+        if (link) item.ExternalAttributes = unchecked((int)0xA0000000);
+        using (var w = new StreamWriter(item.Open())) w.Write("test fixture only");
+    }
+    var configBefore = File.ReadAllBytes(config);
+    foreach (var name in new[] { "../escape.xml", @"wrapper\..\escape.xml", "C:/file", "/rooted", "wrapper/trail.", "wrapper/PRN.txt", "wrapper/.rimlaunch-frozen", "wrapper/test:file", "wrapper/ABOUT/about.xml", "wrapper/run.ps1", "wrapper/test.ExE", "alt/About/About.xml" })
+    {
+        Archive(name);
+        Throws<InvalidDataException>(() => svc.PreviewNexus(zip), "invalid mod archive rejected " + name);
+    }
+    Archive(link:true);
+    Throws<InvalidDataException>(() => svc.PreviewNexus(zip), "zip symbolic link rejected");
+    Archive(xml:malicious);
+    Throws<System.Xml.XmlException>(() => svc.PreviewNexus(zip), "mod package XML DTD rejected");
+    Archive(xml:"<ModMetaData/>");
+    Throws<InvalidDataException>(() => svc.PreviewNexus(zip), "invalid metadata rejected");
+    Archive();
+    var preview = svc.PreviewNexus(zip);
+    Check(preview.PackageId == "demo.nexus" && preview.Versions == "1.7" && preview.Libraries == 1 && preview.Files == 2, "wrapped zip metadata and DLL count");
+    Check(FileVerification.Matches(preview.Fingerprint, FileVerification.Sha256(zip).ToUpperInvariant()) && !FileVerification.Matches(preview.Fingerprint, new string('0',64)), "SHA-256 exact comparison");
+    Check(FileVerification.ReportUrl(preview.Fingerprint) == "https://www.virustotal.com/gui/file/"+preview.Fingerprint, "public report URL contains only file hash");
+    Throws<ArgumentException>(()=> FileVerification.ReportUrl("file?bad"), "invalid report hash rejected");
+    File.WriteAllText(Path.Combine(directory,"pending.zip.partial"),"unfinished");
+    Check(svc.NexusArchives().Single().Name == safe, "partial downloads invisible");
+    Throws<InvalidOperationException>(() => blockedService.InstallNexus(preview, installation, s, []), "game running blocks installation");
+    Throws<IOException>(() => svc.InstallNexus(preview, installation, s, ["DEMO.NEXUS"]), "pending order protected");
+    Archive("wrapper/Defs/replaced.xml");
+    Throws<IOException>(() => svc.InstallNexus(preview, installation, s, []), "changed archive cannot be installed");
+    Check(!Directory.EnumerateFileSystemEntries(Path.Combine(game, ".rimlaunch-staging")).Any(), "failed installs leave no staged mod");
+    var dir = svc.InstallNexus(svc.PreviewNexus(zip), installation, s, []);
+    Check(File.Exists(Path.Combine(dir, "Defs", "replaced.xml")) && svc.ScanMods(installation).Any(m=>m.PackageId=="demo.nexus" && m.Source=="本地"), "new mod discovered locally");
+    Throws<IOException>(() => svc.InstallNexus(svc.PreviewNexus(zip), installation, s, []), "cannot replace installed mod");
+    var manual = Path.Combine(root, "manual");
+    Directory.CreateDirectory(Path.Combine(manual, "About"));
+    File.WriteAllText(Path.Combine(manual, "About", "About.xml"), info.Replace("demo.nexus","demo.folder"));
+    File.WriteAllText(Path.Combine(manual, "patch.xml"), "1");
+    var p = svc.PreviewNexus(manual);
+    File.WriteAllText(Path.Combine(manual, "patch.xml"), "2");
+    Throws<IOException>(() => svc.InstallNexus(p, installation, s, []), "same size folder change detected");
+    Check(File.Exists(Path.Combine(svc.InstallNexus(svc.PreviewNexus(manual), installation, s, []), "patch.xml")), "manual folder import");
+    Check(File.ReadAllBytes(config).SequenceEqual(configBefore), "Nexus never changes real load order");
 }
 
 static void Check(bool condition, string message)

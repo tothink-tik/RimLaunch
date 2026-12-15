@@ -33,6 +33,7 @@ public partial class MainWindow
     private void ShowInspector(string title,string hint,string text,bool literal=false)
     {
         LanguageButton.IsEnabled=false;
+        InspectHint.Foreground = new SolidColorBrush(Color.FromRgb(142,220,205));
         InspectTitle.Text=L(title); InspectHint.Text=L(hint); InspectText.Text=literal?text:L(text); InspectText.ScrollToHome();
         InspectActions.Children.Clear(); InspectForm.Children.Clear();
         Inspector.Visibility=Visibility.Visible;
@@ -217,6 +218,7 @@ public partial class MainWindow
             Add(locked?"锁定相对顺序":"解除锁定",()=>SetMarks(selection,m=>m with {Locked=locked}));
         }
         Add("依赖、冲突与汉化",()=>InspectMod(row));
+        Add("在 Nexus 搜索",()=>{ShowPage("Nexus");NexusQuery.Text=row.Name;_ = OpenNexusAsync();});
         Add("复制 Package ID",()=>Clipboard.SetText(row.Info.PackageId));
         if(Directory.Exists(row.Info.FolderPath))
             Add("打开模组目录",()=>Process.Start(new ProcessStartInfo("explorer.exe"){ArgumentList={row.Info.FolderPath},UseShellExecute=false}));

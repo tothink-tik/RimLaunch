@@ -142,7 +142,7 @@ internal static partial class Program
         Check(Get<TextBox>(w,"ModSearch").Text=="启动环世界" && Get<TextBox>(w,"McpProposalDetail").Text.Contains("关闭 分组与备注"),"language switch preserves user input and AI explanation verbatim");
         Get<TextBox>(w,"ModSearch").Clear();
         Render(w,Path.Combine(qaRoot,"english-mcp.png"),1160,760);
-        foreach(var page in new[]{"Home","Settings","Saves","Workshop","Diagnostics","Mods"})
+        foreach(var page in new[]{"Home","Settings","Saves","Workshop","Nexus","Diagnostics","Mods"})
         {
             Call(w,"ShowPage",page);
             var name=Path.Combine(qaRoot,"english-"+page.ToLowerInvariant()+".png");
@@ -168,7 +168,7 @@ internal static partial class Program
         Check(Get<TextBox>(w,"McpProposalDetail").Text.Contains("关闭 分组与备注") &&
             Get<TextBlock>(w,"ModDetails").Text.StartsWith("星港建筑 · 简体中文"),"Russian keeps original AI explanations and Chinese mod names");
         Check(UiLanguage.T(@"D:\星港建筑\分组与备注")==@"D:\星港建筑\分组与备注","Russian leaves Chinese paths intact");
-        foreach(var page in new[]{"Home","Mcp","Settings","Saves","Workshop","Diagnostics","Mods"})
+        foreach(var page in new[]{"Home","Mcp","Settings","Saves","Workshop","Nexus","Diagnostics","Mods"})
         {
             Call(w,"ShowPage",page);
             var shot=Path.Combine(qaRoot,"ru-"+page.ToLowerInvariant()+".png");
@@ -187,6 +187,45 @@ internal static partial class Program
         Check(Get<TextBlock>(reopened,"CurrentLanguage").Text=="Русский" && Get<Button>(reopened,"ApplyModsButton").Content.ToString()=="Применить","new window restores stored interface language");
         reopened.Close();
         Call(w,"SetLanguage","zh-CN",true);
+        Call(w,"ShowPage","Nexus");
+        Check(Get<RadioButton>(w,"NavNexus").IsChecked==true && Get<ContentControl>(w,"NexusHost").Content==null,
+            "Nexus page opens without network or WebView2 until explicit navigation");
+        Render(w,Path.Combine(qaRoot,"nexus-empty.png"),1160,760);
+        var archive=Path.Combine(service.PrepareNexusDirectory(),"OrbitWorkshop-1.7.zip");
+        using(var zip=System.IO.Compression.ZipFile.Open(archive,System.IO.Compression.ZipArchiveMode.Create))
+        {
+            using(var writer=new StreamWriter(zip.CreateEntry("Orbit/About/About.xml").Open()))
+                writer.Write("<ModMetaData><name>Orbit Workshop</name><author>Preview</author><packageId>fixture.orbit</packageId><supportedVersions><li>1.7</li></supportedVersions></ModMetaData>");
+            using(var writer=new StreamWriter(zip.CreateEntry("Orbit/Assemblies/Example.dll").Open()))writer.Write("Fixture only, never loaded");
+        }
+        Call(w,"RefreshNexusFiles");
+        Render(w,Path.Combine(qaRoot,"nexus.png"));
+        Check(Get<StackPanel>(w,"NexusList").Children.Count==1,"Nexus archive queue repopulated from disk");
+        Wait((Task)Call(w,"CheckFileAsync",archive)!);
+        var input=Get<StackPanel>(w,"InspectForm").Children.OfType<TextBox>().Single();
+        input.Text=new string('0',64);
+        Check(Get<TextBlock>(w,"InspectHint").Text.Contains("不一致"),"incorrect SHA-256 clearly warned");
+        input.Text=FileVerification.Sha256(archive);
+        Check(Get<TextBlock>(w,"InspectHint").Text.Contains("一致") && !Get<TextBlock>(w,"InspectHint").Text.Contains("不一致") && Body().Contains("不会上传文件"),"correct hash matched locally without uploading");
+        Render(w,Path.Combine(qaRoot,"verify.png"),1160,760);
+        Call(w,"HideInspector");
+        Wait((Task)Call(w,"PreviewNexusAsync",archive)!);
+        Check(Body().Contains("含 DLL") && Body().Contains("fixture.orbit") && Body().Contains(FileVerification.Sha256(archive)), "mod preview includes metadata, SHA-256 and DLL warning");
+        Render(w,Path.Combine(qaRoot,"nexus-install.png"),1160,760);
+        Click("确认安装");
+        var limit=DateTime.UtcNow.AddSeconds(15);
+        while(JourneyField<bool>(w,"workflowBusy") && DateTime.UtcNow<limit)Wait(Task.Delay(25));
+        Check(Get<TextBlock>(w,"InspectTitle").Text=="已安装到本地" && pending.SequenceEqual(JourneyOrder(w)),
+            "installation preserves all pending edits");
+        Click("在模组列表中查看");
+        Check(left.SelectedItem is ModRow {Enabled:false} local && local.Info.PackageId=="fixture.orbit", "installed mod selected and disabled");
+        Call(w,"ShowPage","Nexus");
+        Wait((Task)Call(w,"PreviewNexusAsync",archive)!);
+        Check(!Get<WrapPanel>(w,"InspectActions").Children.OfType<Button>().Any(b=>b.Content.ToString()=="确认安装"),"duplicate package disables installation");
+        Call(w,"HideInspector");
+        Call(w,"SetLanguage","ru-RU",false);
+        Check(Get<Button>(w,"NexusToggle").Content.ToString()=="Скрыть загрузки","Russian Nexus actions translated");
+        Call(w,"SetLanguage","zh-CN",false);
         Check(before.SequenceEqual(File.ReadAllBytes(config)),"all manager/test previews leave game config intact");
     }
 }
